@@ -3,7 +3,7 @@
   "season": "2026",
   "week": "WEEK 13",
   "week_number": 13,
-  "snapshot_status": "PREPARED",
+  "snapshot_status": "OPEN",
   "schedule_source": "https://www.nfl.com/schedules/2026/by-week/week-13",
   "capture": {
     "season": "2026",
@@ -11,8 +11,8 @@
     "week_number": 13,
     "form_id": "263083244968062",
     "form_url": "https://form.jotform.com/263083244968062",
-    "status": "HOLD",
-    "window": "HOLD",
+    "status": "OPEN",
+    "window": "OPEN",
     "deadline": "2026-12-03T22:00:00.000Z",
     "deadline_label": "3 DIC · 16:00 CDMX",
     "stable_url": "https://packersmexico.github.io/quiniela-control/captura/",
@@ -45,7 +45,12 @@
       "locked_picks_immutable": true,
       "evidence_form_id": "263083244968062"
     },
-    "source_schedule": "https://www.nfl.com/schedules/2026/by-week/week-13"
+    "source_schedule": "https://www.nfl.com/schedules/2026/by-week/week-13",
+    "capture_status": "OPEN",
+    "form_status": "ENABLED",
+    "provider_submission_count": 0,
+    "webhook_status": "NOT_VERIFIED_PRIVATE_DELIVERY_GATE",
+    "open_basis": "DIRECTION_AUTHORIZED_PROVIDER_PUBLISHED_CONTRACT_PASS"
   },
   "participants": [
     {
@@ -212,7 +217,7 @@
   "season_standings": [],
   "season_base_before_week": [],
   "production": {
-    "package_status": "W13 PREPARED · W12 SCORING PENDING",
+    "package_status": "W13 OPEN · W12 SCORING PENDING",
     "auto_publish": false
   },
   "bye_teams": [
