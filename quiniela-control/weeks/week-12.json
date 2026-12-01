@@ -268,60 +268,115 @@
     "scored": 16,
     "pushes": 0
   },
-  "weekly_standings": [],
-  "season_standings": [
-    {
-      "name": "RODRI",
-      "correct": 112,
-      "wrong": 50,
-      "status": "VALID"
-    },
+  "weekly_standings": [
     {
       "name": "EL DOC",
-      "correct": 108,
-      "wrong": 54,
+      "correct": 12,
+      "wrong": 4,
       "status": "VALID"
     },
     {
       "name": "IBRACHO",
-      "correct": 108,
-      "wrong": 54,
+      "correct": 12,
+      "wrong": 4,
       "status": "VALID"
     },
     {
       "name": "ALEX",
-      "correct": 107,
-      "wrong": 55,
-      "status": "VALID"
-    },
-    {
-      "name": "LUIS C.",
-      "correct": 103,
-      "wrong": 59,
+      "correct": 11,
+      "wrong": 5,
       "status": "VALID"
     },
     {
       "name": "DR PALMA",
-      "correct": 100,
-      "wrong": 62,
-      "status": "VALID"
-    },
-    {
-      "name": "ARI",
-      "correct": 95,
-      "wrong": 67,
+      "correct": 11,
+      "wrong": 5,
       "status": "VALID"
     },
     {
       "name": "JENNI",
-      "correct": 93,
-      "wrong": 69,
+      "correct": 11,
+      "wrong": 5,
+      "status": "VALID"
+    },
+    {
+      "name": "RODRI",
+      "correct": 11,
+      "wrong": 5,
+      "status": "VALID"
+    },
+    {
+      "name": "ARI",
+      "correct": 8,
+      "wrong": 8,
       "status": "VALID"
     },
     {
       "name": "LALO",
-      "correct": 87,
+      "correct": 7,
+      "wrong": 9,
+      "status": "VALID"
+    },
+    {
+      "name": "LUIS C.",
+      "correct": 7,
+      "wrong": 9,
+      "status": "VALID"
+    }
+  ],
+  "season_standings": [
+    {
+      "name": "RODRI",
+      "correct": 123,
+      "wrong": 55,
+      "status": "VALID"
+    },
+    {
+      "name": "EL DOC",
+      "correct": 120,
+      "wrong": 58,
+      "status": "VALID"
+    },
+    {
+      "name": "IBRACHO",
+      "correct": 120,
+      "wrong": 58,
+      "status": "VALID"
+    },
+    {
+      "name": "ALEX",
+      "correct": 118,
+      "wrong": 60,
+      "status": "VALID"
+    },
+    {
+      "name": "DR PALMA",
+      "correct": 111,
+      "wrong": 67,
+      "status": "VALID"
+    },
+    {
+      "name": "LUIS C.",
+      "correct": 110,
+      "wrong": 68,
+      "status": "VALID"
+    },
+    {
+      "name": "JENNI",
+      "correct": 104,
+      "wrong": 74,
+      "status": "VALID"
+    },
+    {
+      "name": "ARI",
+      "correct": 103,
       "wrong": 75,
+      "status": "VALID"
+    },
+    {
+      "name": "LALO",
+      "correct": 94,
+      "wrong": 84,
       "status": "VALID"
     }
   ],
@@ -382,14 +437,17 @@
     }
   ],
   "production": {
-    "package_status": "W12 CAPTURE OPEN · RECONCILIATION PENDING",
+    "package_status": "W12 FINAL · RANKINGS_VERIFIED_PRIVATE · FIGMA_QA_PENDING",
     "auto_publish": false
   },
   "bye_teams": [],
   "scoring": {
-    "status": "PENDING",
+    "status": "COMPLETE",
+    "checksum": "0c197915a928aeb0ed45705dc15cc7c59ed85d38ac877f5fa2c8e2342a230642",
+    "source": "REDIS_FIRST_VALID_BACKEND",
+    "original_picks_preserved": true,
     "picks_visible": false
   },
-  "last_sync": "2026-12-01T06:00:03.641992+00:00",
+  "last_sync": "2026-12-01T13:44:01.903472+00:00",
   "results_source": "ESPN_NFL_COMPLETED_EVENT_SCOREBOARD"
 }

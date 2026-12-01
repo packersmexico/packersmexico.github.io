@@ -1,9 +1,9 @@
 {
   "pmx_id": "PMX-QUINIELA-2026-SEASON-PREBUILD-001",
   "season": "2026",
-  "week": "WEEK 11",
-  "week_number": 11,
-  "last_sync": "2026-11-24T20:06:38.958075+00:00",
+  "week": "WEEK 12",
+  "week_number": 12,
+  "last_sync": "2026-12-01T13:44:01.903472+00:00",
   "sync_mode": "AUTO_NFL_FINAL_PRIVATE_REDIS_SCORING",
   "operator": {
     "name": "RODRIGO",
@@ -14,68 +14,57 @@
   },
   "capture": {
     "season": "2026",
-    "week": "WEEK 11",
-    "week_number": 11,
-    "form_id": "263078694568071",
-    "form_url": "https://form.jotform.com/263078694568071",
+    "week": "WEEK 12",
+    "week_number": 12,
+    "form_id": "263079252473057",
+    "form_url": "https://form.jotform.com/263079252473057",
     "status": "CLOSED",
     "window": "CLOSED",
-    "deadline": "2026-11-19T22:00:00.000Z",
-    "deadline_label": "CIERRE AUTOMÁTICO · 2026-11-19T22:00:00.000Z",
+    "deadline": "2026-11-25T22:00:00.000Z",
+    "deadline_label": "25 NOV · 16:00 CDMX",
     "stable_url": "https://packersmexico.github.io/quiniela-control/captura/",
     "form_status": "OPEN_UNTIL_NATIVE_END",
     "complete": 9,
     "total": 9,
-    "expected_picks": 117,
-    "received_picks": 117,
+    "expected_picks": 144,
+    "received_picks": 144,
     "missing_picks": 0,
     "missing_participants": [],
     "duplicate_policy": "FIRST_VALID_SUBMISSION_LOCKED_PER_PARTICIPANT",
-    "default_green_bay_policy": "PACKERS_BYE",
-    "default_green_bay_game_id": null,
-    "default_green_bay_pick": null,
+    "default_green_bay_policy": "PACKERS_LOCKED",
+    "default_green_bay_game_id": "G01",
+    "default_green_bay_pick": "GB",
     "submission_integrity": {
       "status": "COMPLETE",
       "received_names": [
-        "ALEX",
-        "ARI",
         "EL DOC",
+        "LUIS C.",
+        "ALEX",
+        "DR PALMA",
         "IBRACHO",
         "JENNI",
-        "DR PALMA",
         "LALO",
-        "LUIS C.",
-        "RODRI"
+        "RODRI",
+        "ARI"
       ],
-      "private_picks_count": 117,
+      "private_picks_count": 144,
       "first_valid_only": true,
       "picks_visible": false,
       "locked_picks_immutable": true,
-      "evidence_form_id": "263078694568071"
+      "evidence_form_id": "263079252473057"
     },
     "locked_submissions": {},
     "duplicate_count": 0,
     "unique_participants": 9,
     "invitado": "OFF",
-    "source_schedule": "https://www.nfl.com/schedules/2026/by-week/week-11",
+    "source_schedule": "https://www.nfl.com/schedules/2026/by-week/week-12",
     "webhook_status": "NOT_VERIFIED_PRIVATE_DELIVERY_GATE",
-    "open_basis": "DIRECTION_AUTHORIZED_PROVIDER_OAUTH_W11_WITH_PUBLIC_QID_QA",
-    "opened_at": "2026-11-17T21:36:45.511Z",
-    "last_sync": "2026-11-19T19:40:43.637Z",
-    "closure_basis": "AUTO_9_OF_9",
-    "closed_at": "2026-11-19T19:40:43.637Z",
-    "operator_verified_reconcile_request": {
-      "purpose": "CLOSE_FIRST_VALID_9_OF_9_AND_RENDER_PRIVATE_PICKS",
-      "week": 11,
-      "verified_count": 9,
-      "private_picks_count": 117,
-      "source": "LIVE_FIRST_VALID_VERIFIED",
-      "verified_at": "2026-11-19T19:38:16.115Z",
-      "requested_by": "DIRECTION_00",
-      "no_private_picks_logged": true,
-      "auto_publish": false
-    },
-    "capture_status": "CLOSED_FIRST_VALID_9OF9"
+    "capture_status": "CLOSED_FIRST_VALID_9OF9",
+    "provider_submission_count": 5,
+    "open_basis": "DIRECTION_AUTHORIZED_EXISTING_FORM_ENABLED_CONTRACT_PASS",
+    "closed_at": "2026-11-25T15:32:32.600Z",
+    "last_sync": "2026-11-25T15:32:32.600Z",
+    "closure_basis": "AUTO_9_OF_9"
   },
   "participants": [
     {
@@ -118,201 +107,302 @@
   "games": [
     {
       "id": "G01",
-      "matchup": "IND @ HOU",
+      "matchup": "GB @ LAR",
       "time": "HORARIO OFICIAL · CDMX",
-      "kickoff_iso": "2026-11-20T01:15:00.000Z",
       "status": "FINAL",
-      "winner": "HOU",
-      "score": "HOU 26–3 IND",
-      "espn_event_id": "401873066"
+      "winner": "LAR",
+      "score": "LAR 26–13 GB",
+      "kickoff_iso": "2026-11-26T01:00:00.000Z",
+      "espn_event_id": "401873079"
     },
     {
       "id": "G02",
-      "matchup": "AZ @ KC",
+      "matchup": "CHI @ DET",
       "time": "HORARIO OFICIAL · CDMX",
-      "kickoff_iso": "2026-11-22T18:00:00.000Z",
       "status": "FINAL",
-      "winner": "KC",
-      "score": "KC 34–7 AZ",
-      "espn_event_id": "401873067"
+      "winner": "CHI",
+      "score": "CHI 39–35 DET",
+      "kickoff_iso": "2026-11-26T18:00:00.000Z",
+      "espn_event_id": "401873081"
     },
     {
       "id": "G03",
-      "matchup": "BAL @ CAR",
+      "matchup": "PHI @ DAL",
       "time": "HORARIO OFICIAL · CDMX",
-      "kickoff_iso": "2026-11-22T18:00:00.000Z",
       "status": "FINAL",
-      "winner": "CAR",
-      "score": "CAR 35–33 BAL",
-      "espn_event_id": "401873068"
+      "winner": "PHI",
+      "score": "PHI 39–38 DAL",
+      "kickoff_iso": "2026-11-26T21:30:00.000Z",
+      "espn_event_id": "401873080"
     },
     {
       "id": "G04",
-      "matchup": "JAX @ NYG",
+      "matchup": "KC @ BUF",
       "time": "HORARIO OFICIAL · CDMX",
-      "kickoff_iso": "2026-11-22T18:00:00.000Z",
       "status": "FINAL",
-      "winner": "NYG",
-      "score": "NYG 23–18 JAX",
-      "espn_event_id": "401873069"
+      "winner": "BUF",
+      "score": "BUF 13–10 KC",
+      "kickoff_iso": "2026-11-27T01:20:00.000Z",
+      "espn_event_id": "401873082"
     },
     {
       "id": "G05",
-      "matchup": "MIA @ BUF",
+      "matchup": "DEN @ PIT",
       "time": "HORARIO OFICIAL · CDMX",
-      "kickoff_iso": "2026-11-22T18:00:00.000Z",
       "status": "FINAL",
-      "winner": "BUF",
-      "score": "BUF 26–9 MIA",
-      "espn_event_id": "401873070"
+      "winner": "PIT",
+      "score": "PIT 27–5 DEN",
+      "kickoff_iso": "2026-11-27T20:00:00.000Z",
+      "espn_event_id": "401873083"
     },
     {
       "id": "G06",
-      "matchup": "NO @ CHI",
+      "matchup": "ATL @ MIN",
       "time": "HORARIO OFICIAL · CDMX",
-      "kickoff_iso": "2026-11-22T18:00:00.000Z",
       "status": "FINAL",
-      "winner": "CHI",
-      "score": "CHI 21–13 NO",
-      "espn_event_id": "401873071"
+      "winner": "MIN",
+      "score": "MIN 28–14 ATL",
+      "kickoff_iso": "2026-11-29T18:00:00.000Z",
+      "espn_event_id": "401873084"
     },
     {
       "id": "G07",
-      "matchup": "TB @ DET",
+      "matchup": "BAL @ HOU",
       "time": "HORARIO OFICIAL · CDMX",
-      "kickoff_iso": "2026-11-22T18:00:00.000Z",
       "status": "FINAL",
-      "winner": "DET",
-      "score": "DET 31–21 TB",
-      "espn_event_id": "401873072"
+      "winner": "HOU",
+      "score": "HOU 26–23 BAL",
+      "kickoff_iso": "2026-11-29T18:00:00.000Z",
+      "espn_event_id": "401873085"
     },
     {
       "id": "G08",
-      "matchup": "TEN @ DAL",
+      "matchup": "LV @ CLE",
       "time": "HORARIO OFICIAL · CDMX",
-      "kickoff_iso": "2026-11-22T18:00:00.000Z",
       "status": "FINAL",
-      "winner": "DAL",
-      "score": "DAL 51–30 TEN",
-      "espn_event_id": "401873073"
+      "winner": "LV",
+      "score": "LV 16–13 CLE",
+      "kickoff_iso": "2026-11-30T01:20:00.000Z",
+      "espn_event_id": "401873086"
     },
     {
       "id": "G09",
-      "matchup": "NYJ @ LAC",
+      "matchup": "NO @ CIN",
       "time": "HORARIO OFICIAL · CDMX",
-      "kickoff_iso": "2026-11-22T21:05:00.000Z",
       "status": "FINAL",
-      "winner": "NYJ",
-      "score": "NYJ 27–24 LAC",
-      "espn_event_id": "401873074"
+      "winner": "CIN",
+      "score": "CIN 19–9 NO",
+      "kickoff_iso": "2026-11-29T18:00:00.000Z",
+      "espn_event_id": "401873087"
     },
     {
       "id": "G10",
-      "matchup": "LV @ DEN",
+      "matchup": "NYG @ IND",
       "time": "HORARIO OFICIAL · CDMX",
-      "kickoff_iso": "2026-11-22T21:25:00.000Z",
       "status": "FINAL",
-      "winner": "DEN",
-      "score": "DEN 38–24 LV",
-      "espn_event_id": "401873075"
+      "winner": "NYG",
+      "score": "NYG 34–30 IND",
+      "kickoff_iso": "2026-11-29T18:00:00.000Z",
+      "espn_event_id": "401873088"
     },
     {
       "id": "G11",
-      "matchup": "PIT @ PHI",
+      "matchup": "NYJ @ MIA",
       "time": "HORARIO OFICIAL · CDMX",
-      "kickoff_iso": "2026-11-22T21:25:00.000Z",
       "status": "FINAL",
-      "winner": "PHI",
-      "score": "PHI 19–16 PIT",
-      "espn_event_id": "401873076"
+      "winner": "NYJ",
+      "score": "NYJ 23–12 MIA",
+      "kickoff_iso": "2026-11-29T18:00:00.000Z",
+      "espn_event_id": "401873089"
     },
     {
       "id": "G12",
-      "matchup": "MIN @ SF",
+      "matchup": "TEN @ JAX",
       "time": "HORARIO OFICIAL · CDMX",
-      "kickoff_iso": "2026-11-23T01:20:00.000Z",
       "status": "FINAL",
-      "winner": "SF",
-      "score": "SF 35–10 MIN",
-      "espn_event_id": "401873077"
+      "winner": "JAX",
+      "score": "JAX 37–20 TEN",
+      "kickoff_iso": "2026-11-29T18:00:00.000Z",
+      "espn_event_id": "401873090"
     },
     {
       "id": "G13",
-      "matchup": "CIN @ WAS",
+      "matchup": "SEA @ SF",
       "time": "HORARIO OFICIAL · CDMX",
-      "kickoff_iso": "2026-11-24T01:15:00.000Z",
+      "status": "FINAL",
+      "winner": "SF",
+      "score": "SF 20–17 SEA",
+      "kickoff_iso": "2026-11-29T21:25:00.000Z",
+      "espn_event_id": "401873091"
+    },
+    {
+      "id": "G14",
+      "matchup": "WAS @ AZ",
+      "time": "HORARIO OFICIAL · CDMX",
       "status": "FINAL",
       "winner": "WAS",
-      "score": "WAS 22–20 CIN",
-      "espn_event_id": "401873078"
+      "score": "WAS 27–17 AZ",
+      "kickoff_iso": "2026-11-29T21:25:00.000Z",
+      "espn_event_id": "401873092"
+    },
+    {
+      "id": "G15",
+      "matchup": "NE @ LAC",
+      "time": "HORARIO OFICIAL · CDMX",
+      "status": "FINAL",
+      "winner": "NE",
+      "score": "NE 35–10 LAC",
+      "kickoff_iso": "2026-11-29T21:05:00.000Z",
+      "espn_event_id": "401873093"
+    },
+    {
+      "id": "G16",
+      "matchup": "CAR @ TB",
+      "time": "HORARIO OFICIAL · CDMX",
+      "status": "FINAL",
+      "winner": "CAR",
+      "score": "CAR 38–20 TB",
+      "kickoff_iso": "2026-12-01T01:15:00.000Z",
+      "espn_event_id": "401873094"
     }
   ],
   "results": {
-    "final": 13,
-    "total": 13,
+    "final": 16,
+    "total": 16,
     "status": "FINAL",
     "in_progress": 0,
     "ties": 0,
-    "scored": 13,
+    "scored": 16,
     "pushes": 0
   },
   "weekly_standings": [
     {
-      "name": "DR PALMA",
-      "correct": 10,
-      "wrong": 3,
-      "status": "VALID"
-    },
-    {
-      "name": "ALEX",
-      "correct": 9,
+      "name": "EL DOC",
+      "correct": 12,
       "wrong": 4,
       "status": "VALID"
     },
     {
       "name": "IBRACHO",
-      "correct": 9,
+      "correct": 12,
       "wrong": 4,
       "status": "VALID"
     },
     {
-      "name": "LALO",
-      "correct": 9,
-      "wrong": 4,
+      "name": "ALEX",
+      "correct": 11,
+      "wrong": 5,
       "status": "VALID"
     },
     {
-      "name": "LUIS C.",
-      "correct": 9,
-      "wrong": 4,
-      "status": "VALID"
-    },
-    {
-      "name": "RODRI",
-      "correct": 9,
-      "wrong": 4,
-      "status": "VALID"
-    },
-    {
-      "name": "EL DOC",
-      "correct": 8,
+      "name": "DR PALMA",
+      "correct": 11,
       "wrong": 5,
       "status": "VALID"
     },
     {
       "name": "JENNI",
-      "correct": 8,
+      "correct": 11,
+      "wrong": 5,
+      "status": "VALID"
+    },
+    {
+      "name": "RODRI",
+      "correct": 11,
       "wrong": 5,
       "status": "VALID"
     },
     {
       "name": "ARI",
-      "correct": 6,
-      "wrong": 7,
+      "correct": 8,
+      "wrong": 8,
+      "status": "VALID"
+    },
+    {
+      "name": "LALO",
+      "correct": 7,
+      "wrong": 9,
+      "status": "VALID"
+    },
+    {
+      "name": "LUIS C.",
+      "correct": 7,
+      "wrong": 9,
       "status": "VALID"
     }
   ],
   "season_standings": [
+    {
+      "name": "RODRI",
+      "correct": 123,
+      "wrong": 55,
+      "status": "VALID"
+    },
+    {
+      "name": "EL DOC",
+      "correct": 120,
+      "wrong": 58,
+      "status": "VALID"
+    },
+    {
+      "name": "IBRACHO",
+      "correct": 120,
+      "wrong": 58,
+      "status": "VALID"
+    },
+    {
+      "name": "ALEX",
+      "correct": 118,
+      "wrong": 60,
+      "status": "VALID"
+    },
+    {
+      "name": "DR PALMA",
+      "correct": 111,
+      "wrong": 67,
+      "status": "VALID"
+    },
+    {
+      "name": "LUIS C.",
+      "correct": 110,
+      "wrong": 68,
+      "status": "VALID"
+    },
+    {
+      "name": "JENNI",
+      "correct": 104,
+      "wrong": 74,
+      "status": "VALID"
+    },
+    {
+      "name": "ARI",
+      "correct": 103,
+      "wrong": 75,
+      "status": "VALID"
+    },
+    {
+      "name": "LALO",
+      "correct": 94,
+      "wrong": 84,
+      "status": "VALID"
+    }
+  ],
+  "public_picks_authorized": false,
+  "publication": {
+    "gate": "HOLD",
+    "operator": "RODRIGO",
+    "published": false,
+    "urls": [],
+    "assets_status": "W12 ALL FINAL · Figma QA REQUIRED"
+  },
+  "sync_policy": {
+    "strategy": "EXPECTED_GAME_END_CHECKPOINTS",
+    "primary_check_after_minutes": 210,
+    "fallback_window_until_minutes": 280,
+    "external_request_only_when_game_due": true,
+    "stop_after_week_complete": true
+  },
+  "season_base_before_week": [
     {
       "name": "RODRI",
       "correct": 112,
@@ -368,77 +458,6 @@
       "status": "VALID"
     }
   ],
-  "public_picks_authorized": false,
-  "publication": {
-    "gate": "HOLD",
-    "operator": "RODRIGO",
-    "published": false,
-    "urls": [],
-    "assets_status": "W11 ALL FINAL · Figma QA REQUIRED"
-  },
-  "sync_policy": {
-    "strategy": "EXPECTED_GAME_END_CHECKPOINTS",
-    "primary_check_after_minutes": 210,
-    "fallback_window_until_minutes": 280,
-    "external_request_only_when_game_due": true,
-    "stop_after_week_complete": true
-  },
-  "season_base_before_week": [
-    {
-      "name": "RODRI",
-      "correct": 103,
-      "wrong": 46,
-      "status": "VALID"
-    },
-    {
-      "name": "EL DOC",
-      "correct": 100,
-      "wrong": 49,
-      "status": "VALID"
-    },
-    {
-      "name": "IBRACHO",
-      "correct": 99,
-      "wrong": 50,
-      "status": "VALID"
-    },
-    {
-      "name": "ALEX",
-      "correct": 98,
-      "wrong": 51,
-      "status": "VALID"
-    },
-    {
-      "name": "LUIS C.",
-      "correct": 94,
-      "wrong": 55,
-      "status": "VALID"
-    },
-    {
-      "name": "DR PALMA",
-      "correct": 90,
-      "wrong": 59,
-      "status": "VALID"
-    },
-    {
-      "name": "ARI",
-      "correct": 89,
-      "wrong": 60,
-      "status": "VALID"
-    },
-    {
-      "name": "JENNI",
-      "correct": 85,
-      "wrong": 64,
-      "status": "VALID"
-    },
-    {
-      "name": "LALO",
-      "correct": 78,
-      "wrong": 71,
-      "status": "VALID"
-    }
-  ],
   "notifications": {
     "center_status": "ACTIVE",
     "push_status": "ACTIVE",
@@ -473,21 +492,14 @@
     "picks": "PRIVATE_REVIEW"
   },
   "public_picks": [],
-  "schedule_source": "https://www.nfl.com/schedules/2026/by-week/week-11",
+  "schedule_source": "https://www.nfl.com/news/week-12-schedule-change",
   "results_source": "ESPN_NFL_COMPLETED_EVENT_SCOREBOARD",
   "scoring": {
     "status": "COMPLETE",
-    "checksum": "335ca8e39dbe088a1e46e0fc88192e47e09693c792d9b6d4a654881d6d7988e8",
+    "checksum": "0c197915a928aeb0ed45705dc15cc7c59ed85d38ac877f5fa2c8e2342a230642",
     "source": "REDIS_FIRST_VALID_BACKEND",
     "original_picks_preserved": true,
     "picks_visible": false
   },
-  "bye_teams": [
-    "ATL",
-    "CLE",
-    "GB",
-    "LAR",
-    "NE",
-    "SEA"
-  ]
+  "bye_teams": []
 }
