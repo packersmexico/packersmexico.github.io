@@ -252,20 +252,20 @@
       "id": "G16",
       "matchup": "CAR @ TB",
       "time": "HORARIO OFICIAL · CDMX",
-      "status": "SCHEDULED",
-      "winner": null,
-      "score": null,
+      "status": "FINAL",
+      "winner": "CAR",
+      "score": "CAR 38–20 TB",
       "kickoff_iso": "2026-12-01T01:15:00.000Z",
       "espn_event_id": "401873094"
     }
   ],
   "results": {
-    "final": 15,
+    "final": 16,
     "total": 16,
-    "status": "LIVE",
+    "status": "FINAL",
     "in_progress": 0,
     "ties": 0,
-    "scored": 15,
+    "scored": 16,
     "pushes": 0
   },
   "weekly_standings": [],
@@ -390,6 +390,6 @@
     "status": "PENDING",
     "picks_visible": false
   },
-  "last_sync": "2026-11-30T07:56:12.207643+00:00",
+  "last_sync": "2026-12-01T06:00:03.641992+00:00",
   "results_source": "ESPN_NFL_COMPLETED_EVENT_SCOREBOARD"
 }
