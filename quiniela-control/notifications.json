@@ -1,6 +1,15 @@
 {
-  "updated_at": null,
+  "updated_at": "2026-11-25T15:32:32.600Z",
   "items": [
+    {
+      "id": "W12_9OF9",
+      "status": "READY",
+      "title": "WEEK 12 · PICKS COMPLETOS",
+      "body": "9/9 participantes · captura cerrada. Picks y piezas ya pueden revisarse en el panel.",
+      "href": "./",
+      "secondary_href": "./exports/live.html",
+      "secondary_label": "VER PIEZAS"
+    },
     {
       "id": "W12_OPEN",
       "status": "READY",
@@ -33,15 +42,6 @@
       "status": "READY",
       "title": "WEEK 11 ABIERTA",
       "body": "Week 10 cerrada 14/14. Week 11: 0/9 respuestas · cierre CIERRE AUTOMÁTICO · 2026-11-19T22:00:00.000Z.",
-      "href": "./",
-      "secondary_href": "./captura/",
-      "secondary_label": "ABRIR FORMULARIO"
-    },
-    {
-      "id": "W9_OPEN",
-      "status": "READY",
-      "title": "WEEK 9 ABIERTA",
-      "body": "Week 8 cerrada 14/14. Week 9: 0/9 respuestas · cierre 05 NOV · 16:00 CDMX.",
       "href": "./",
       "secondary_href": "./captura/",
       "secondary_label": "ABRIR FORMULARIO"
