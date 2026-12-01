@@ -14,6 +14,7 @@ on:
     - cron: '6-59/15 0-8 * * 1'
     - cron: '6-59/15 0-8 * * 2'
     - cron: '11-59/30 9-18 * * 2' # Tuesday UTC post-MNF final/scoring retry; safely no-op after FINAL
+    - cron: '37 * * * *' # Recovery of oldest unpromoted week, including after capture rollover
   push:
     branches: [main]
     paths:
@@ -146,7 +147,9 @@ jobs:
           root=Path('quiniela-control')
           cfg=json.load(open(root/'capture-config.json'))
           data=json.load(open(root/'data.json'))
-          w=int(cfg.get('week_number',0))
+          # Score the oldest unpromoted closed week, not the capture pointer.
+          # The next form may already be OPEN.
+          w=int(data.get('week_number') or 0)+1
           p=root/'weeks'/f'week-{w:02d}.json'
           if not p.exists():
               print('PMX_TWO_PASS_SKIP_NO_SNAPSHOT')
@@ -156,10 +159,12 @@ jobs:
           decided=bool(games) and all(
               (g.get('status')=='FINAL' and g.get('winner') in str(g.get('matchup','')).split(' @ ')) or
               (g.get('status')=='TIE' and not g.get('winner')) for g in games)
-          eligible=(cfg.get('status')=='CLOSED' and cfg.get('complete')==9 and
-              snap.get('capture',{}).get('window')=='CLOSED' and decided and
-              snap.get('scoring',{}).get('status')!='COMPLETE' and
-              int(data.get('week_number') or 0) in (w,w-1))
+          capture=snap.get('capture') or {}
+          eligible=(snap.get('week_number')==w and
+              capture.get('window')=='CLOSED' and capture.get('complete')==capture.get('total')==9 and
+              capture.get('received_picks')==9*len(games) and decided)
+          if eligible:
+              Path('/tmp/pmx-score-target-week').write_text(str(w))
           print('PMX_MNF_SECOND_PASS_GATE',json.dumps({
               'week':w,'official_final':decided,'scoring_pending':eligible,
               'games':len(games),'already_scored':snap.get('scoring',{}).get('status')=='COMPLETE'
@@ -179,7 +184,7 @@ jobs:
           from pathlib import Path
           root=Path('quiniela-control')
           cfg=json.load(open(root/'capture-config.json'))
-          week=int(cfg.get('week_number') or 0)
+          week=int(Path('/tmp/pmx-score-target-week').read_text())
           snap=json.load(open(root/'weeks'/f'week-{week:02d}.json'))
           data=json.load(open(root/'data.json'))
           scoring=data.get('scoring') or {}
@@ -187,7 +192,8 @@ jobs:
           results=data.get('results') or {}
           snap_results=snap.get('results') or {}
           certified=(
-              cfg.get('status')=='CLOSED' and cfg.get('complete')==9 and
+              snap.get('capture',{}).get('complete')==snap.get('capture',{}).get('total')==9 and
+              snap.get('capture',{}).get('received_picks')==9*len(snap.get('games') or []) and
               data.get('week_number')==snap.get('week_number')==week and
               snap.get('capture',{}).get('window')=='CLOSED' and
               scoring.get('status')==snap_scoring.get('status')=='COMPLETE' and
