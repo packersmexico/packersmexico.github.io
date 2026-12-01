@@ -1,6 +1,15 @@
 {
-  "updated_at": "2026-11-25T15:32:32.600Z",
+  "updated_at": null,
   "items": [
+    {
+      "id": "W13_OPEN",
+      "status": "READY",
+      "title": "WEEK 13 ABIERTA",
+      "body": "Week 12 cerrada 16/16. Week 13: 0/9 respuestas · cierre 3 DIC · 16:00 CDMX.",
+      "href": "./",
+      "secondary_href": "./captura/",
+      "secondary_label": "ABRIR FORMULARIO"
+    },
     {
       "id": "W12_9OF9",
       "status": "READY",
@@ -36,15 +45,6 @@
       "href": "./",
       "secondary_href": "./exports/live.html",
       "secondary_label": "VER PIEZAS"
-    },
-    {
-      "id": "W11_OPEN",
-      "status": "READY",
-      "title": "WEEK 11 ABIERTA",
-      "body": "Week 10 cerrada 14/14. Week 11: 0/9 respuestas · cierre CIERRE AUTOMÁTICO · 2026-11-19T22:00:00.000Z.",
-      "href": "./",
-      "secondary_href": "./captura/",
-      "secondary_label": "ABRIR FORMULARIO"
     }
   ]
 }
