@@ -3,7 +3,7 @@
   "season": "2026",
   "week": "WEEK 13",
   "week_number": 13,
-  "snapshot_status": "OPEN",
+  "snapshot_status": "CLOSED_WAITING_NFL_FINAL",
   "schedule_source": "https://www.nfl.com/schedules/2026/by-week/week-13",
   "capture": {
     "season": "2026",
@@ -11,83 +11,87 @@
     "week_number": 13,
     "form_id": "263083244968062",
     "form_url": "https://form.jotform.com/263083244968062",
-    "status": "OPEN",
-    "window": "OPEN",
+    "status": "CLOSED",
+    "window": "CLOSED",
     "deadline": "2026-12-03T22:00:00.000Z",
     "deadline_label": "3 DIC · 16:00 CDMX",
     "stable_url": "https://packersmexico.github.io/quiniela-control/captura/",
-    "complete": 0,
+    "complete": 9,
     "total": 9,
     "expected_picks": 126,
-    "received_picks": 0,
-    "missing_picks": 126,
-    "missing_participants": [
-      "EL DOC",
-      "ARI",
-      "LALO",
-      "ALEX",
-      "LUIS C.",
-      "DR PALMA",
-      "JENNI",
-      "RODRI",
-      "IBRACHO"
-    ],
+    "received_picks": 126,
+    "missing_picks": 0,
+    "missing_participants": [],
     "duplicate_policy": "FIRST_VALID_SUBMISSION_LOCKED_PER_PARTICIPANT",
     "default_green_bay_policy": "PACKERS_LOCKED",
     "default_green_bay_game_id": "G04",
     "default_green_bay_pick": "GB",
     "submission_integrity": {
-      "status": "PENDING_RECONCILIATION",
-      "received_names": [],
-      "private_picks_count": 0,
+      "status": "COMPLETE",
+      "received_names": [
+        "DR PALMA",
+        "IBRACHO",
+        "JENNI",
+        "LALO",
+        "RODRI",
+        "EL DOC",
+        "LUIS C.",
+        "ALEX",
+        "ARI"
+      ],
+      "private_picks_count": 126,
       "first_valid_only": true,
       "picks_visible": false,
       "locked_picks_immutable": true,
       "evidence_form_id": "263083244968062"
     },
     "source_schedule": "https://www.nfl.com/schedules/2026/by-week/week-13",
-    "capture_status": "OPEN",
-    "form_status": "ENABLED",
+    "capture_status": "CLOSED_FIRST_VALID_9OF9",
+    "form_status": "SCHEDULED_WINDOW_ENDED",
     "provider_submission_count": 0,
     "webhook_status": "NOT_VERIFIED_PRIVATE_DELIVERY_GATE",
-    "open_basis": "DIRECTION_AUTHORIZED_PROVIDER_PUBLISHED_CONTRACT_PASS"
+    "open_basis": "DIRECTION_AUTHORIZED_PROVIDER_PUBLISHED_CONTRACT_PASS",
+    "unique_participants": 9,
+    "closed_at": "2026-12-04T01:48:58.319Z",
+    "last_sync": "2026-12-04T01:48:58.319Z",
+    "closure_basis": "AUTO_9_OF_9"
   },
   "participants": [
     {
       "name": "EL DOC",
-      "status": "PENDING"
+      "status": "COMPLETE_VERIFIED"
     },
     {
       "name": "ARI",
-      "status": "PENDING"
+      "status": "COMPLETE_VERIFIED"
     },
     {
       "name": "LALO",
-      "status": "PENDING"
+      "status": "COMPLETE_VERIFIED"
     },
     {
       "name": "ALEX",
-      "status": "PENDING"
+      "status": "COMPLETE_VERIFIED"
     },
     {
       "name": "LUIS C.",
-      "status": "PENDING"
+      "status": "COMPLETE_VERIFIED"
     },
     {
       "name": "DR PALMA",
-      "status": "PENDING"
+      "status": "COMPLETE_VERIFIED"
     },
     {
       "name": "JENNI",
-      "status": "PENDING"
+      "status": "COMPLETE_VERIFIED"
     },
     {
       "name": "RODRI",
-      "status": "PENDING"
+      "status": "COMPLETE_VERIFIED"
     },
     {
       "name": "IBRACHO",
-      "status": "PENDING"
+      "status": "COMPLETE_VERIFIED"
     }
   ],
   "games": [
