@@ -94,114 +94,142 @@
     {
       "id": "G01",
       "matchup": "KC @ LAR",
-      "time": "PENDIENTE DE SYNC",
+      "time": "HORARIO OFICIAL · CDMX",
       "status": "SCHEDULED",
       "winner": null,
-      "score": null
+      "score": null,
+      "kickoff_iso": "2026-12-04T01:15:00.000Z",
+      "espn_event_id": "401873096"
     },
     {
       "id": "G02",
       "matchup": "CIN @ CLE",
-      "time": "PENDIENTE DE SYNC",
+      "time": "HORARIO OFICIAL · CDMX",
       "status": "SCHEDULED",
       "winner": null,
-      "score": null
+      "score": null,
+      "kickoff_iso": "2026-12-06T18:00:00.000Z",
+      "espn_event_id": "401873097"
     },
     {
       "id": "G03",
       "matchup": "DET @ ATL",
-      "time": "PENDIENTE DE SYNC",
+      "time": "HORARIO OFICIAL · CDMX",
       "status": "SCHEDULED",
       "winner": null,
-      "score": null
+      "score": null,
+      "kickoff_iso": "2026-12-06T18:00:00.000Z",
+      "espn_event_id": "401873098"
     },
     {
       "id": "G04",
       "matchup": "GB @ NO",
-      "time": "PENDIENTE DE SYNC",
+      "time": "HORARIO OFICIAL · CDMX",
       "status": "SCHEDULED",
       "winner": null,
-      "score": null
+      "score": null,
+      "kickoff_iso": "2026-12-06T18:00:00.000Z",
+      "espn_event_id": "401873099"
     },
     {
       "id": "G05",
       "matchup": "JAX @ CHI",
-      "time": "PENDIENTE DE SYNC",
+      "time": "HORARIO OFICIAL · CDMX",
       "status": "SCHEDULED",
       "winner": null,
-      "score": null
+      "score": null,
+      "kickoff_iso": "2026-12-06T18:00:00.000Z",
+      "espn_event_id": "401873100"
     },
     {
       "id": "G06",
       "matchup": "LAC @ TB",
-      "time": "PENDIENTE DE SYNC",
+      "time": "HORARIO OFICIAL · CDMX",
       "status": "SCHEDULED",
       "winner": null,
-      "score": null
+      "score": null,
+      "kickoff_iso": "2026-12-06T18:00:00.000Z",
+      "espn_event_id": "401873101"
     },
     {
       "id": "G07",
       "matchup": "SF @ NYG",
-      "time": "PENDIENTE DE SYNC",
+      "time": "HORARIO OFICIAL · CDMX",
       "status": "SCHEDULED",
       "winner": null,
-      "score": null
+      "score": null,
+      "kickoff_iso": "2026-12-06T18:00:00.000Z",
+      "espn_event_id": "401873095"
     },
     {
       "id": "G08",
       "matchup": "WAS @ TEN",
-      "time": "PENDIENTE DE SYNC",
+      "time": "HORARIO OFICIAL · CDMX",
       "status": "SCHEDULED",
       "winner": null,
-      "score": null
+      "score": null,
+      "kickoff_iso": "2026-12-06T18:00:00.000Z",
+      "espn_event_id": "401873102"
     },
     {
       "id": "G09",
       "matchup": "MIA @ DEN",
-      "time": "PENDIENTE DE SYNC",
+      "time": "HORARIO OFICIAL · CDMX",
       "status": "SCHEDULED",
       "winner": null,
-      "score": null
+      "score": null,
+      "kickoff_iso": "2026-12-06T21:05:00.000Z",
+      "espn_event_id": "401873103"
     },
     {
       "id": "G10",
       "matchup": "PHI @ AZ",
-      "time": "PENDIENTE DE SYNC",
+      "time": "HORARIO OFICIAL · CDMX",
       "status": "SCHEDULED",
       "winner": null,
-      "score": null
+      "score": null,
+      "kickoff_iso": "2026-12-06T21:05:00.000Z",
+      "espn_event_id": "401873104"
     },
     {
       "id": "G11",
       "matchup": "BUF @ NE",
-      "time": "PENDIENTE DE SYNC",
+      "time": "HORARIO OFICIAL · CDMX",
       "status": "SCHEDULED",
       "winner": null,
-      "score": null
+      "score": null,
+      "kickoff_iso": "2026-12-06T21:25:00.000Z",
+      "espn_event_id": "401873105"
     },
     {
       "id": "G12",
       "matchup": "CAR @ MIN",
-      "time": "PENDIENTE DE SYNC",
+      "time": "HORARIO OFICIAL · CDMX",
       "status": "SCHEDULED",
       "winner": null,
-      "score": null
+      "score": null,
+      "kickoff_iso": "2026-12-06T21:25:00.000Z",
+      "espn_event_id": "401873106"
     },
     {
       "id": "G13",
       "matchup": "HOU @ PIT",
-      "time": "PENDIENTE DE SYNC",
+      "time": "HORARIO OFICIAL · CDMX",
       "status": "SCHEDULED",
       "winner": null,
-      "score": null
+      "score": null,
+      "kickoff_iso": "2026-12-07T01:20:00.000Z",
+      "espn_event_id": "401873107"
     },
     {
       "id": "G14",
       "matchup": "DAL @ SEA",
-      "time": "PENDIENTE DE SYNC",
+      "time": "HORARIO OFICIAL · CDMX",
       "status": "SCHEDULED",
       "winner": null,
-      "score": null
+      "score": null,
+      "kickoff_iso": "2026-12-08T01:15:00.000Z",
+      "espn_event_id": "401873108"
     }
   ],
   "results": {
@@ -215,7 +243,62 @@
   },
   "weekly_standings": [],
   "season_standings": [],
-  "season_base_before_week": [],
+  "season_base_before_week": [
+    {
+      "name": "RODRI",
+      "correct": 123,
+      "wrong": 55,
+      "status": "VALID"
+    },
+    {
+      "name": "EL DOC",
+      "correct": 120,
+      "wrong": 58,
+      "status": "VALID"
+    },
+    {
+      "name": "IBRACHO",
+      "correct": 120,
+      "wrong": 58,
+      "status": "VALID"
+    },
+    {
+      "name": "ALEX",
+      "correct": 118,
+      "wrong": 60,
+      "status": "VALID"
+    },
+    {
+      "name": "DR PALMA",
+      "correct": 111,
+      "wrong": 67,
+      "status": "VALID"
+    },
+    {
+      "name": "LUIS C.",
+      "correct": 110,
+      "wrong": 68,
+      "status": "VALID"
+    },
+    {
+      "name": "JENNI",
+      "correct": 104,
+      "wrong": 74,
+      "status": "VALID"
+    },
+    {
+      "name": "ARI",
+      "correct": 103,
+      "wrong": 75,
+      "status": "VALID"
+    },
+    {
+      "name": "LALO",
+      "correct": 94,
+      "wrong": 84,
+      "status": "VALID"
+    }
+  ],
   "production": {
     "package_status": "W13 OPEN · W12 SCORING PENDING",
     "auto_publish": false
@@ -227,7 +310,8 @@
     "NYJ"
   ],
   "scoring": {
-    "status": "PENDING_PREVIOUS_WEEK_BASE",
-    "picks_visible": false
+    "status": "NOT_STARTED",
+    "picks_visible": false,
+    "original_picks_preserved": true
   }
 }
