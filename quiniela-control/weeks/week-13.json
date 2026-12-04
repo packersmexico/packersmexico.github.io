@@ -99,9 +99,9 @@
       "id": "G01",
       "matchup": "KC @ LAR",
       "time": "HORARIO OFICIAL · CDMX",
-      "status": "SCHEDULED",
+      "status": "IN_PROGRESS",
       "winner": null,
-      "score": null,
+      "score": "KC 3–0 LAR",
       "kickoff_iso": "2026-12-04T01:15:00.000Z",
       "espn_event_id": "401873096"
     },
@@ -239,8 +239,8 @@
   "results": {
     "final": 0,
     "total": 14,
-    "status": "PENDING",
-    "in_progress": 0,
+    "status": "LIVE",
+    "in_progress": 1,
     "ties": 0,
     "scored": 0,
     "pushes": 0
@@ -317,5 +317,7 @@
     "status": "NOT_STARTED",
     "picks_visible": false,
     "original_picks_preserved": true
-  }
+  },
+  "last_sync": "2026-12-04T02:04:18.179958+00:00",
+  "results_source": "ESPN_NFL_COMPLETED_EVENT_SCOREBOARD"
 }
