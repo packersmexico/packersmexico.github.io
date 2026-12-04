@@ -205,9 +205,8 @@ def game_board(week,mode,games,matrix,bye):
     label=("PICKS · WEEK " if mode=="picks" else "RESULTADOS · WEEK ")+str(week)
     d.rectangle((75,248,1400,373),fill=DARK)
     text_checked(d,(80,252),label,display,CREAM,1295)
-    note=(("CAPTURA CERRADA · 9/9 · "+str(9*n)+" PICKS · 2 CORRECCIONES AUTORIZADAS"
-           if week==10 else "CAPTURA CERRADA · 9/9 FIRST_VALID · "+str(9*n)+" PICKS")
-          if mode=="picks" else str(n)+"/"+str(n)+" FINAL · RESULTADOS OFICIALES NFL")
+    note=("9/9 PARTICIPANTES · "+str(9*n)+" PRONÓSTICOS"
+          if mode=="picks" else str(n)+"/"+str(n)+" PARTIDOS FINALIZADOS")
     text_checked(d,(80,353),note,mont20,GOLD,1360)
     logos={}
     for i,g in enumerate(games):
@@ -224,10 +223,7 @@ def game_board(week,mode,games,matrix,bye):
             if mode=="final":badge(d,x+29,round(cy-19),cell["result"])
     byes="BYE · "+(" · ".join(bye) if bye else "NINGUNO")
     text_checked(d,(82,1840),byes,mont20,GOLD,1435)
-    foot=(("9/9 CAPTURA · 2 EXCEPCIONES G06 APROBADAS · ORIGINAL RESGUARDADO" if week==10 else
-           "9/9 CAPTURA CERRADA · FIRST_VALID ORIGINAL · SIN IA")
-          if mode=="picks" else "RESULTADOS FINALIZADOS · VERIFICACIÓN PRIVADA DE ACIERTOS")
-    text_checked(d,(82,1895),foot,mont17,MUTED,1420)
+    # Internal provenance belongs in the QA manifest, never in the social PNG.
     return image,definition,9*n
 
 def ranking(kind,week,games,rows):
