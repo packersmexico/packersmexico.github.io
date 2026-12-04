@@ -1,0 +1,298 @@
+{
+  "schema": "PMX_QUINIELA_04_RESULTS_WORKFILE_V1",
+  "week": 12,
+  "season": "2026",
+  "kind": "DATA_ONLY_FOR_EXISTING_FIGMA_MASTER",
+  "governance": {
+    "owner": "04",
+    "auto_publish": false,
+    "not_an_asset": true,
+    "figma_master_required": true,
+    "qa_required": true,
+    "no_downloadable_png_without_04_PASS": true
+  },
+  "status": "ALL_RESULTS_FINAL_READY_FOR_04",
+  "source": "quiniela-control/data.json",
+  "last_sync": "2026-12-01T13:44:01.903472+00:00",
+  "progress": {
+    "decided": 16,
+    "total": 16,
+    "scoreable": 16,
+    "pushes": 0,
+    "remaining": 0
+  },
+  "headline": "RESULTADOS · WEEK 12",
+  "games": [
+    {
+      "game_id": "G01",
+      "matchup": "GB @ LAR",
+      "kickoff": "HORARIO OFICIAL · CDMX",
+      "state": "DECIDED",
+      "score": "LAR 26–13 GB",
+      "winner": "LAR",
+      "is_push": false,
+      "visual_label": "GANÓ LAR"
+    },
+    {
+      "game_id": "G02",
+      "matchup": "CHI @ DET",
+      "kickoff": "HORARIO OFICIAL · CDMX",
+      "state": "DECIDED",
+      "score": "CHI 39–35 DET",
+      "winner": "CHI",
+      "is_push": false,
+      "visual_label": "GANÓ CHI"
+    },
+    {
+      "game_id": "G03",
+      "matchup": "PHI @ DAL",
+      "kickoff": "HORARIO OFICIAL · CDMX",
+      "state": "DECIDED",
+      "score": "PHI 39–38 DAL",
+      "winner": "PHI",
+      "is_push": false,
+      "visual_label": "GANÓ PHI"
+    },
+    {
+      "game_id": "G04",
+      "matchup": "KC @ BUF",
+      "kickoff": "HORARIO OFICIAL · CDMX",
+      "state": "DECIDED",
+      "score": "BUF 13–10 KC",
+      "winner": "BUF",
+      "is_push": false,
+      "visual_label": "GANÓ BUF"
+    },
+    {
+      "game_id": "G05",
+      "matchup": "DEN @ PIT",
+      "kickoff": "HORARIO OFICIAL · CDMX",
+      "state": "DECIDED",
+      "score": "PIT 27–5 DEN",
+      "winner": "PIT",
+      "is_push": false,
+      "visual_label": "GANÓ PIT"
+    },
+    {
+      "game_id": "G06",
+      "matchup": "ATL @ MIN",
+      "kickoff": "HORARIO OFICIAL · CDMX",
+      "state": "DECIDED",
+      "score": "MIN 28–14 ATL",
+      "winner": "MIN",
+      "is_push": false,
+      "visual_label": "GANÓ MIN"
+    },
+    {
+      "game_id": "G07",
+      "matchup": "BAL @ HOU",
+      "kickoff": "HORARIO OFICIAL · CDMX",
+      "state": "DECIDED",
+      "score": "HOU 26–23 BAL",
+      "winner": "HOU",
+      "is_push": false,
+      "visual_label": "GANÓ HOU"
+    },
+    {
+      "game_id": "G08",
+      "matchup": "LV @ CLE",
+      "kickoff": "HORARIO OFICIAL · CDMX",
+      "state": "DECIDED",
+      "score": "LV 16–13 CLE",
+      "winner": "LV",
+      "is_push": false,
+      "visual_label": "GANÓ LV"
+    },
+    {
+      "game_id": "G09",
+      "matchup": "NO @ CIN",
+      "kickoff": "HORARIO OFICIAL · CDMX",
+      "state": "DECIDED",
+      "score": "CIN 19–9 NO",
+      "winner": "CIN",
+      "is_push": false,
+      "visual_label": "GANÓ CIN"
+    },
+    {
+      "game_id": "G10",
+      "matchup": "NYG @ IND",
+      "kickoff": "HORARIO OFICIAL · CDMX",
+      "state": "DECIDED",
+      "score": "NYG 34–30 IND",
+      "winner": "NYG",
+      "is_push": false,
+      "visual_label": "GANÓ NYG"
+    },
+    {
+      "game_id": "G11",
+      "matchup": "NYJ @ MIA",
+      "kickoff": "HORARIO OFICIAL · CDMX",
+      "state": "DECIDED",
+      "score": "NYJ 23–12 MIA",
+      "winner": "NYJ",
+      "is_push": false,
+      "visual_label": "GANÓ NYJ"
+    },
+    {
+      "game_id": "G12",
+      "matchup": "TEN @ JAX",
+      "kickoff": "HORARIO OFICIAL · CDMX",
+      "state": "DECIDED",
+      "score": "JAX 37–20 TEN",
+      "winner": "JAX",
+      "is_push": false,
+      "visual_label": "GANÓ JAX"
+    },
+    {
+      "game_id": "G13",
+      "matchup": "SEA @ SF",
+      "kickoff": "HORARIO OFICIAL · CDMX",
+      "state": "DECIDED",
+      "score": "SF 20–17 SEA",
+      "winner": "SF",
+      "is_push": false,
+      "visual_label": "GANÓ SF"
+    },
+    {
+      "game_id": "G14",
+      "matchup": "WAS @ AZ",
+      "kickoff": "HORARIO OFICIAL · CDMX",
+      "state": "DECIDED",
+      "score": "WAS 27–17 AZ",
+      "winner": "WAS",
+      "is_push": false,
+      "visual_label": "GANÓ WAS"
+    },
+    {
+      "game_id": "G15",
+      "matchup": "NE @ LAC",
+      "kickoff": "HORARIO OFICIAL · CDMX",
+      "state": "DECIDED",
+      "score": "NE 35–10 LAC",
+      "winner": "NE",
+      "is_push": false,
+      "visual_label": "GANÓ NE"
+    },
+    {
+      "game_id": "G16",
+      "matchup": "CAR @ TB",
+      "kickoff": "HORARIO OFICIAL · CDMX",
+      "state": "DECIDED",
+      "score": "CAR 38–20 TB",
+      "winner": "CAR",
+      "is_push": false,
+      "visual_label": "GANÓ CAR"
+    }
+  ],
+  "rankings": {
+    "state": "DATA_FINAL_NEEDS_VISUAL_QA",
+    "weekly": [
+      {
+        "name": "EL DOC",
+        "correct": 12,
+        "wrong": 4
+      },
+      {
+        "name": "IBRACHO",
+        "correct": 12,
+        "wrong": 4
+      },
+      {
+        "name": "ALEX",
+        "correct": 11,
+        "wrong": 5
+      },
+      {
+        "name": "DR PALMA",
+        "correct": 11,
+        "wrong": 5
+      },
+      {
+        "name": "JENNI",
+        "correct": 11,
+        "wrong": 5
+      },
+      {
+        "name": "RODRI",
+        "correct": 11,
+        "wrong": 5
+      },
+      {
+        "name": "ARI",
+        "correct": 8,
+        "wrong": 8
+      },
+      {
+        "name": "LALO",
+        "correct": 7,
+        "wrong": 9
+      },
+      {
+        "name": "LUIS C.",
+        "correct": 7,
+        "wrong": 9
+      }
+    ],
+    "season": [
+      {
+        "name": "RODRI",
+        "correct": 123,
+        "wrong": 55
+      },
+      {
+        "name": "EL DOC",
+        "correct": 120,
+        "wrong": 58
+      },
+      {
+        "name": "IBRACHO",
+        "correct": 120,
+        "wrong": 58
+      },
+      {
+        "name": "ALEX",
+        "correct": 118,
+        "wrong": 60
+      },
+      {
+        "name": "DR PALMA",
+        "correct": 111,
+        "wrong": 67
+      },
+      {
+        "name": "LUIS C.",
+        "correct": 110,
+        "wrong": 68
+      },
+      {
+        "name": "JENNI",
+        "correct": 104,
+        "wrong": 74
+      },
+      {
+        "name": "ARI",
+        "correct": 103,
+        "wrong": 75
+      },
+      {
+        "name": "LALO",
+        "correct": 94,
+        "wrong": 84
+      }
+    ]
+  },
+  "visual_slots": {
+    "results": {
+      "file": "w12-results-live.png",
+      "state": "READY_FOR_04"
+    },
+    "weekly": {
+      "file": "w12-ranking-weekly.png",
+      "state": "READY_FOR_04"
+    },
+    "season": {
+      "file": "w12-ranking-season.png",
+      "state": "READY_FOR_04"
+    }
+  }
+}
