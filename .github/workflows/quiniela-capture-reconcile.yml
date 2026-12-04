@@ -2,9 +2,9 @@ name: Quiniela Private First-Valid Capture Reconciliation
 on:
   schedule:
     - cron: '3-59/10 * * * *'
-    # Exact 10:00 local CDMX = 16:00 UTC (Mexico City has no DST).
+    # Exact 08:00 local CDMX = 14:00 UTC (Mexico City has no DST).
     # The existing ten-minute job also retries if GitHub delays this event.
-    - cron: '0 16 * * *'
+    - cron: '0 14 * * *'
   push:
     branches: [main]
     paths:
@@ -224,7 +224,7 @@ jobs:
         env:
           PMX_PUSH_SECRET: ${{ secrets.PMX_PUSH_SECRET }}
         run: bash scripts/run-quiniela-auto-render.sh picks
-      - name: Alert Ibra and Rodrigo on each real FIRST_VALID and deadline-day 10 AM
+      - name: Alert Ibra and Rodrigo on each real FIRST_VALID and deadline-day 8 AM
         if: always()
         env:
           PMX_PUSH_SECRET: ${{ secrets.PMX_PUSH_SECRET }}
