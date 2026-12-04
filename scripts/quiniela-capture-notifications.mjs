@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // PMX Quiniela · ONE existing reconciliation workflow.
 // On each confirmed Jotform FIRST_VALID, notify Ibra + Rodrigo through the
-// existing /api/notify route. On local deadline day at 10:00-10:59 CDMX,
+// existing /api/notify route. From W14, local deadline day 08:00 CDMX with catch-up,
 // send one idempotent pending-roster reminder. No picks/IDs on GitHub.
 // Uses the canonical contract and private Redis aggregate readback.
 import fs from 'node:fs';
@@ -24,9 +24,9 @@ function mexicoParts(date){
   const d=Object.fromEntries(pieces.filter(x=>x.type!=='literal').map(x=>[x.type,x.value]));
   return {date:d.year+'-'+d.month+'-'+d.day,hour:Number(d.hour),minute:Number(d.minute)};
 }
-function deadlineReminderDue(now,deadline){
+function deadlineReminderDue(now,deadline,week=11){
   const n=mexicoParts(new Date(now)),d=mexicoParts(new Date(deadline));
-  return n.date===d.date && n.hour===10 && Date.parse(now)<Date.parse(deadline);
+  return n.date===d.date && (week>=14 ? n.hour>=8 : n.hour===10) && Date.parse(now)<Date.parse(deadline);
 }
 function validateLive(config,contract,live){
   const week=Number(config.week_number),games=contract.games.length;
@@ -78,6 +78,11 @@ async function main(){
     assert(!deadlineReminderDue('2026-11-19T17:00:00.000Z','2026-11-19T22:00:00.000Z'),'OUTSIDE_REMINDER_HOUR');
     assert(deadlineReminderDue('2026-11-25T16:05:00.000Z','2026-11-25T22:00:00.000Z'),'W12_WEDNESDAY_HOLIDAY');
     assert(!deadlineReminderDue('2026-11-26T16:00:00.000Z','2026-11-25T22:00:00.000Z'),'PAST_WEEK12_DEADLINE');
+    assert(!deadlineReminderDue('2026-12-10T13:59:00Z','2026-12-10T22:00:00Z',14),'W14_BEFORE_8');
+    assert(deadlineReminderDue('2026-12-10T14:00:00Z','2026-12-10T22:00:00Z',14),'W14_THU_8');
+    assert(deadlineReminderDue('2026-12-23T14:00:00Z','2026-12-23T22:00:00Z',16),'SPECIAL_WED_8');
+    assert(deadlineReminderDue('2026-12-10T15:15:00Z','2026-12-10T22:00:00Z',14),'W14_DELAYED_CRON');
+    assert(!deadlineReminderDue('2026-12-10T22:00:00Z','2026-12-10T22:00:00Z',14),'W14_CUTOFF');
     const roster=['EL DOC','ARI','LALO','ALEX','LUIS C.','DR PALMA','JENNI','RODRI','IBRACHO'];
     const config={week_number:11,form_id:'263078694568071',status:'OPEN',window:'OPEN',deadline:'2026-11-19T22:00:00.000Z',total:9};
     const contract={...config,roster,games:Array.from({length:13},(_,i)=>({id:'G'+String(i+1).padStart(2,'0')}))};
@@ -88,7 +93,7 @@ async function main(){
       backend_status:'LIVE_FIRST_VALID_VERIFIED',verified_count:1,
       verified_participants:[{name:'ALEX'}],private_picks_count:13,private_picks_complete_records:1});
     assert(one.count===1&&one.pending.length===8&&slug('LUIS C.')==='LUIS_C','ONE_PICK_VALID');
-    console.log('PASS · PMX Quiniela FIRST_VALID individual alerts + 10 AM deadline-day reminder, W11 and W12.');
+    console.log('PASS · PMX Quiniela FIRST_VALID alerts + historical 10 AM and W14+ 08:00 deadline-day gates.');
     return;
   }
   assert(process.env.GITHUB_ACTIONS==='true','GITHUB_ACTIONS_ONLY');
@@ -131,19 +136,23 @@ async function main(){
       url:PANEL,tag:'pmx-w'+d.week+'-valid-'+slug(name).toLowerCase()};
     if(await notify(payload,secret))accepted++;else partial++;
   }
-  const due=deadlineReminderDue(now.toISOString(),config.deadline);
+  const due=deadlineReminderDue(now.toISOString(),config.deadline,d.week);
   if(due && d.pending.length>0){
-    const key='W'+d.week+'_DEADLINE_DAY_10AM';
+    const close=mexicoParts(deadline);
+    const hhmm=String(close.hour).padStart(2,'0')+String(close.minute).padStart(2,'0');
+    const closeClock=hhmm.slice(0,2)+':'+hhmm.slice(2);
+    // Share milestone-sync's event key: two retry paths, one operator delivery.
+    const key=d.week>=14?'W'+d.week+'_CLOSE_REMINDER_'+close.date.replace(/-/g,'')+'_'+hhmm:'W'+d.week+'_DEADLINE_DAY_10AM';
     const message='Registrados '+d.count+'/9. Faltan '+d.pending.length+': '+
-      d.pending.join(', ')+'. Cierre HOY 16:00 CDMX.';
-    const payload={kind:'DEADLINE_10AM',week:d.week,eventKey:key,
-      title:'PACKERS MÉXICO · QUINIELA W'+d.week+' · FALTANTES 10 AM',
-      body:message,url:CAPTURE,tag:'pmx-w'+d.week+'-pending-deadline-10am'};
+      d.pending.join(', ')+'. Cierre HOY '+closeClock+' CDMX.';
+    const payload={kind:d.week>=14?'DEADLINE_8AM':'DEADLINE_10AM',week:d.week,eventKey:key,
+      title:'PACKERS MÉXICO · QUINIELA W'+d.week+' · FALTANTES',
+      body:message,url:CAPTURE,tag:'pmx-quiniela-w'+d.week+'-closing-'+close.date.replace(/-/g,'')};
     if(await notify(payload,secret))accepted++;else partial++;
-    console.log('PMX_DEADLINE_10AM_GATE',JSON.stringify({week:d.week,count:d.count,missing:d.pending.length,
+    console.log('PMX_DEADLINE_REMINDER_GATE',JSON.stringify({week:d.week,count:d.count,missing:d.pending.length,
       local_date:mexicoParts(now).date,deadline:config.deadline}));
   }else{
-    console.log('PMX_DEADLINE_10AM_NOT_DUE_OR_FULL',JSON.stringify({week:d.week,due,
+    console.log('PMX_DEADLINE_REMINDER_NOT_DUE_OR_FULL',JSON.stringify({week:d.week,due,
       missing:d.pending.length}));
   }
   // One Direction-authorized operator reminder. The request contains no picks
