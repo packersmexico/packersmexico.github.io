@@ -10,6 +10,7 @@ on:
     paths:
       - 'quiniela-control/capture-config.json'
       - 'quiniela-control/contracts/week-*.json'
+      - 'quiniela-control/weeks/week-*.json'
       - '.github/workflows/quiniela-capture-reconcile.yml'
       - 'push-backend/api/capture-status.js'
       - 'push-backend/api/reconcile-capture.js'
@@ -132,10 +133,6 @@ jobs:
         env:
           PMX_PUSH_SECRET: ${{ secrets.PMX_PUSH_SECRET }}
         run: node scripts/quiniela-season-cycle.mjs
-      - name: Refresh panel asset index from canonical Week10 state immediately
-        run: |
-          set -euo pipefail
-          node scripts/refresh-quiniela-assets.mjs
       - name: Persist ONLY canonical season transitions with optimistic retry
         id: persist
         shell: bash
@@ -143,7 +140,7 @@ jobs:
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- quiniela-control/capture-config.json quiniela-control/contracts/ quiniela-control/weeks/ quiniela-control/season-plan/ quiniela-control/exports/asset-index.json
+          git add -- quiniela-control/capture-config.json quiniela-control/contracts/ quiniela-control/weeks/ quiniela-control/season-plan/
           if git diff --cached --quiet; then
             echo 'PMX_CANONICAL_SEASON_NO_TRANSITION'
             echo 'transition=false' >> "$GITHUB_OUTPUT"
@@ -162,6 +159,21 @@ jobs:
           done
           echo '::error::Season state commit failed; next 10min run must reconcile before claiming PASS'
           exit 1
+      - name: Refresh asset index only after canonical capture is persisted
+        if: steps.persist.outputs.transition == 'true' || github.event_name == 'push'
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Asset validation must never prevent private capture persistence.
+          # The independent asset-index workflow also retries on its own schedule.
+          git fetch origin main
+          git reset --hard origin/main
+          node scripts/refresh-quiniela-assets.mjs
+          git add -- quiniela-control/exports/asset-index.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Quiniela: refresh asset index after canonical capture [skip ci]'
+          git push origin HEAD:main
       - name: Reconcile just-opened form after canonical state is published
         if: steps.persist.outputs.transition == 'true'
         env:
