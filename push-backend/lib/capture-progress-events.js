@@ -81,10 +81,10 @@ export function planCaptureProgress({config,snapshot,rawFirstValid,now=new Date(
       });
     }
   }
-  // GitHub cron is best effort: for W10+ allow delayed execution after 10AM,
+  // GitHub cron is best effort: W14+ at 08:00 CDMX, with delayed retries until cutoff; W10-W13 at 10AM,
   // but not after the deadline. A stable eventKey prevents repeat deliveries.
   // W9 retains its historical 10AM-only policy.
-  if(local.date===due.date && (week>=10 ? local.hour>=10 : local.hour===10) && moment<deadline) {
+  if(local.date===due.date && (week>=14 ? local.hour>=8 : week>=10 ? local.hour>=10 : local.hour===10) && moment<deadline && (week<14 || (window==='OPEN' && pending.length>0))) {
     const key='W'+week+'_CLOSE_REMINDER_'+due.ymd+'_'+due.hhmm;
     events.push({
       eventKey:key,
