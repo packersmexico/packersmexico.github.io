@@ -209,9 +209,9 @@
       "id": "G12",
       "matchup": "CAR @ MIN",
       "time": "HORARIO OFICIAL · CDMX",
-      "status": "IN_PROGRESS",
-      "winner": null,
-      "score": "CAR 17–30 MIN",
+      "status": "FINAL",
+      "winner": "MIN",
+      "score": "MIN 30–17 CAR",
       "kickoff_iso": "2026-12-06T21:25:00.000Z",
       "espn_event_id": "401873106"
     },
@@ -219,9 +219,9 @@
       "id": "G13",
       "matchup": "HOU @ PIT",
       "time": "HORARIO OFICIAL · CDMX",
-      "status": "SCHEDULED",
+      "status": "IN_PROGRESS",
       "winner": null,
-      "score": null,
+      "score": "HOU 0–0 PIT",
       "kickoff_iso": "2026-12-07T01:20:00.000Z",
       "espn_event_id": "401873107"
     },
@@ -237,12 +237,12 @@
     }
   ],
   "results": {
-    "final": 11,
+    "final": 12,
     "total": 14,
     "status": "LIVE",
     "in_progress": 1,
     "ties": 0,
-    "scored": 11,
+    "scored": 12,
     "pushes": 0
   },
   "weekly_standings": [],
@@ -318,6 +318,6 @@
     "picks_visible": false,
     "original_picks_preserved": true
   },
-  "last_sync": "2026-12-07T00:33:05.510902+00:00",
+  "last_sync": "2026-12-07T01:56:13.027891+00:00",
   "results_source": "ESPN_NFL_COMPLETED_EVENT_SCOREBOARD"
 }
