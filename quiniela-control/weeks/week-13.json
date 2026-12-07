@@ -179,9 +179,9 @@
       "id": "G09",
       "matchup": "MIA @ DEN",
       "time": "HORARIO OFICIAL · CDMX",
-      "status": "IN_PROGRESS",
-      "winner": null,
-      "score": "MIA 3–20 DEN",
+      "status": "FINAL",
+      "winner": "DEN",
+      "score": "DEN 41–10 MIA",
       "kickoff_iso": "2026-12-06T21:05:00.000Z",
       "espn_event_id": "401873103"
     },
@@ -189,9 +189,9 @@
       "id": "G10",
       "matchup": "PHI @ AZ",
       "time": "HORARIO OFICIAL · CDMX",
-      "status": "IN_PROGRESS",
-      "winner": null,
-      "score": "PHI 28–17 AZ",
+      "status": "FINAL",
+      "winner": "AZ",
+      "score": "AZ 39–38 PHI",
       "kickoff_iso": "2026-12-06T21:05:00.000Z",
       "espn_event_id": "401873104"
     },
@@ -199,9 +199,9 @@
       "id": "G11",
       "matchup": "BUF @ NE",
       "time": "HORARIO OFICIAL · CDMX",
-      "status": "IN_PROGRESS",
-      "winner": null,
-      "score": "BUF 7–17 NE",
+      "status": "FINAL",
+      "winner": "NE",
+      "score": "NE 26–24 BUF",
       "kickoff_iso": "2026-12-06T21:25:00.000Z",
       "espn_event_id": "401873105"
     },
@@ -211,7 +211,7 @@
       "time": "HORARIO OFICIAL · CDMX",
       "status": "IN_PROGRESS",
       "winner": null,
-      "score": "CAR 0–17 MIN",
+      "score": "CAR 17–30 MIN",
       "kickoff_iso": "2026-12-06T21:25:00.000Z",
       "espn_event_id": "401873106"
     },
@@ -237,12 +237,12 @@
     }
   ],
   "results": {
-    "final": 8,
+    "final": 11,
     "total": 14,
     "status": "LIVE",
-    "in_progress": 4,
+    "in_progress": 1,
     "ties": 0,
-    "scored": 8,
+    "scored": 11,
     "pushes": 0
   },
   "weekly_standings": [],
@@ -318,6 +318,6 @@
     "picks_visible": false,
     "original_picks_preserved": true
   },
-  "last_sync": "2026-12-06T22:35:21.037371+00:00",
+  "last_sync": "2026-12-07T00:33:05.510902+00:00",
   "results_source": "ESPN_NFL_COMPLETED_EVENT_SCOREBOARD"
 }
