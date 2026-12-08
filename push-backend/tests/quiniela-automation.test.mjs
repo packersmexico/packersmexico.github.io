@@ -163,3 +163,15 @@ test('authorized visual push test routes only to the selected role and rejects i
  assert.equal((await call({})).status,200);
  assert.deepEqual(sent.slice(1).map(x=>x.sub),['subscription:RODRIGO','subscription:IBRA']);
 });
+
+test('W14 nested read-only fixed selection and provider DOM ordering preserve canonical GID/QID',()=>{
+ const rosterHTML='<li id="id_21" data-type="control_dropdown"><label>Participant</label><select name="q21_participante">'+roster.map(n=>'<option value="'+n+'">'+n+'</option>').join('')+'</select></li>';
+ const fixed='<li id="id_22" data-type="control_text"><div class="form-html"><p><span>G01 GB @ LAR — fixed selection: GB (read-only)</span></p></div></li>';
+ const radio='<li id="id_23" data-type="control_radio"><label>G02 CHI @ DET</label><input type="radio" name="q23_g02" value="CHI"><input type="radio" name="q23_g02" value="DET"></li>';
+ const parsed=readNativeFormMap(rosterHTML+radio+fixed,manifest);
+ assert.deepEqual(parsed.games.map(g=>[g.id,g.question]),[['G01','22'],['G02','23']]);
+ assert.equal(parsed.games[0].fixed_default,'GB');
+ assert.throws(()=>readNativeFormMap(rosterHTML+radio+fixed.replace('selection: GB','selection: NO'),manifest));
+ assert.throws(()=>readNativeFormMap(rosterHTML+radio+radio+fixed,manifest),/GAME_MAP_MISMATCH/);
+ assert.throws(()=>readNativeFormMap(rosterHTML+radio,manifest),/QID_COUNT_OR_ORDER/);
+});
