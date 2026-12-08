@@ -1,0 +1,267 @@
+{
+  "schema": "PMX_QUINIELA_FIGMA_DATA_HANDOFF_V1",
+  "week": 13,
+  "season": 2026,
+  "governance": {
+    "figma_owner": "04",
+    "auto_publish": false,
+    "logo": "PMX_HORIZONTAL_V1.1",
+    "never_approve_without_real_canvas_qa": true
+  },
+  "capture": {
+    "status": "CLOSED",
+    "complete": 9,
+    "total": 9,
+    "missing": []
+  },
+  "games": [
+    {
+      "id": "G01",
+      "matchup": "KC @ LAR",
+      "time": "HORARIO OFICIAL · CDMX",
+      "winner": "KC",
+      "score": "KC 17–10 LAR",
+      "status": "FINAL"
+    },
+    {
+      "id": "G02",
+      "matchup": "CIN @ CLE",
+      "time": "HORARIO OFICIAL · CDMX",
+      "winner": "CLE",
+      "score": "CLE 27–10 CIN",
+      "status": "FINAL"
+    },
+    {
+      "id": "G03",
+      "matchup": "DET @ ATL",
+      "time": "HORARIO OFICIAL · CDMX",
+      "winner": "DET",
+      "score": "DET 20–12 ATL",
+      "status": "FINAL"
+    },
+    {
+      "id": "G04",
+      "matchup": "GB @ NO",
+      "time": "HORARIO OFICIAL · CDMX",
+      "winner": "GB",
+      "score": "GB 33–20 NO",
+      "status": "FINAL"
+    },
+    {
+      "id": "G05",
+      "matchup": "JAX @ CHI",
+      "time": "HORARIO OFICIAL · CDMX",
+      "winner": "CHI",
+      "score": "CHI 27–9 JAX",
+      "status": "FINAL"
+    },
+    {
+      "id": "G06",
+      "matchup": "LAC @ TB",
+      "time": "HORARIO OFICIAL · CDMX",
+      "winner": "TB",
+      "score": "TB 20–12 LAC",
+      "status": "FINAL"
+    },
+    {
+      "id": "G07",
+      "matchup": "SF @ NYG",
+      "time": "HORARIO OFICIAL · CDMX",
+      "winner": "SF",
+      "score": "SF 33–23 NYG",
+      "status": "FINAL"
+    },
+    {
+      "id": "G08",
+      "matchup": "WAS @ TEN",
+      "time": "HORARIO OFICIAL · CDMX",
+      "winner": "TEN",
+      "score": "TEN 27–20 WAS",
+      "status": "FINAL"
+    },
+    {
+      "id": "G09",
+      "matchup": "MIA @ DEN",
+      "time": "HORARIO OFICIAL · CDMX",
+      "winner": "DEN",
+      "score": "DEN 41–10 MIA",
+      "status": "FINAL"
+    },
+    {
+      "id": "G10",
+      "matchup": "PHI @ AZ",
+      "time": "HORARIO OFICIAL · CDMX",
+      "winner": "AZ",
+      "score": "AZ 39–38 PHI",
+      "status": "FINAL"
+    },
+    {
+      "id": "G11",
+      "matchup": "BUF @ NE",
+      "time": "HORARIO OFICIAL · CDMX",
+      "winner": "NE",
+      "score": "NE 26–24 BUF",
+      "status": "FINAL"
+    },
+    {
+      "id": "G12",
+      "matchup": "CAR @ MIN",
+      "time": "HORARIO OFICIAL · CDMX",
+      "winner": "MIN",
+      "score": "MIN 30–17 CAR",
+      "status": "FINAL"
+    },
+    {
+      "id": "G13",
+      "matchup": "HOU @ PIT",
+      "time": "HORARIO OFICIAL · CDMX",
+      "winner": "PIT",
+      "score": "PIT 13–10 HOU",
+      "status": "FINAL"
+    },
+    {
+      "id": "G14",
+      "matchup": "DAL @ SEA",
+      "time": "HORARIO OFICIAL · CDMX",
+      "winner": "SEA",
+      "score": "SEA 36–10 DAL",
+      "status": "FINAL"
+    }
+  ],
+  "participants": [
+    "EL DOC",
+    "ARI",
+    "LALO",
+    "ALEX",
+    "LUIS C.",
+    "DR PALMA",
+    "JENNI",
+    "RODRI",
+    "IBRACHO"
+  ],
+  "matrix_status": "PRIVATE_SOURCE_REQUIRED_FOR_PICKS; NO_MATRIX_IN_PUBLIC_HANDOFF",
+  "weekly": [
+    {
+      "name": "EL DOC",
+      "status": "NO_PICK",
+      "correct": null,
+      "wrong": null
+    },
+    {
+      "name": "ARI",
+      "status": "NO_PICK",
+      "correct": null,
+      "wrong": null
+    },
+    {
+      "name": "LALO",
+      "status": "NO_PICK",
+      "correct": null,
+      "wrong": null
+    },
+    {
+      "name": "ALEX",
+      "status": "NO_PICK",
+      "correct": null,
+      "wrong": null
+    },
+    {
+      "name": "LUIS C.",
+      "status": "NO_PICK",
+      "correct": null,
+      "wrong": null
+    },
+    {
+      "name": "DR PALMA",
+      "status": "NO_PICK",
+      "correct": null,
+      "wrong": null
+    },
+    {
+      "name": "JENNI",
+      "status": "NO_PICK",
+      "correct": null,
+      "wrong": null
+    },
+    {
+      "name": "RODRI",
+      "status": "NO_PICK",
+      "correct": null,
+      "wrong": null
+    },
+    {
+      "name": "IBRACHO",
+      "status": "NO_PICK",
+      "correct": null,
+      "wrong": null
+    }
+  ],
+  "season_standings": [
+    {
+      "name": "EL DOC",
+      "status": "NO_PICK",
+      "correct": null,
+      "wrong": null
+    },
+    {
+      "name": "ARI",
+      "status": "NO_PICK",
+      "correct": null,
+      "wrong": null
+    },
+    {
+      "name": "LALO",
+      "status": "NO_PICK",
+      "correct": null,
+      "wrong": null
+    },
+    {
+      "name": "ALEX",
+      "status": "NO_PICK",
+      "correct": null,
+      "wrong": null
+    },
+    {
+      "name": "LUIS C.",
+      "status": "NO_PICK",
+      "correct": null,
+      "wrong": null
+    },
+    {
+      "name": "DR PALMA",
+      "status": "NO_PICK",
+      "correct": null,
+      "wrong": null
+    },
+    {
+      "name": "JENNI",
+      "status": "NO_PICK",
+      "correct": null,
+      "wrong": null
+    },
+    {
+      "name": "RODRI",
+      "status": "NO_PICK",
+      "correct": null,
+      "wrong": null
+    },
+    {
+      "name": "IBRACHO",
+      "status": "NO_PICK",
+      "correct": null,
+      "wrong": null
+    }
+  ],
+  "stages": {
+    "picks": "READY_FOR_04",
+    "results": "READY_FOR_04",
+    "weekly": "READY_FOR_04",
+    "season": "READY_FOR_04"
+  },
+  "asset_keys": {
+    "picks": "w13-picks-board.png",
+    "results": "w13-results-live.png",
+    "weekly": "w13-ranking-weekly.png",
+    "season": "w13-ranking-season.png"
+  }
+}
