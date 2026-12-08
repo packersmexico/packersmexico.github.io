@@ -9,7 +9,10 @@
     "limitation": "Direction approves private-to-panel exports only, not NFL license or social-media autopublishing."
   },
   "qa": {
-    "picks_visual_review": "PASS · FROZEN_FIGMA_TEMPLATE_QA · 9×14 private first-valid entries, dimensions verified, Figma immutable blob SHA checked"
+    "picks_visual_review": "PASS · FROZEN_FIGMA_TEMPLATE_QA · 9×14 private first-valid entries, dimensions verified, Figma immutable blob SHA checked",
+    "results_visual_review": "PASS · FROZEN_FIGMA_TEMPLATE_QA · 9×14 private first-valid entries, dimensions verified, Figma immutable blob SHA checked",
+    "weekly_visual_review": "PASS · FROZEN_FIGMA_TEMPLATE_QA · 9×14 private first-valid entries, dimensions verified, Figma immutable blob SHA checked",
+    "season_visual_review": "PASS · FROZEN_FIGMA_TEMPLATE_QA · 9×14 private first-valid entries, dimensions verified, Figma immutable blob SHA checked"
   },
   "asset_approvals": {
     "picks": {
@@ -22,10 +25,46 @@
       "output_file": "quiniela-control/exports/w13-picks-board.png",
       "renderer_template_node": "3893:228543",
       "scoring_checksum": "3f6a0eef9b6a20e45ec91072b52c26bbc0da52dcd45a8195e8ad52747813ca56"
+    },
+    "results": {
+      "figma_qa": "PASS",
+      "direction_review": "PASS",
+      "export_verified": true,
+      "evidence": "Figma node 3893:228543; validated 9×14 private first-valid entries, dimensions verified, Figma immutable blob SHA checked; exported SHA256 5b30462129db07b07bc7bf24eca1876e12355f2ecaf1adf9b7aeac3b8debb137; source checksum eeabd8388b5283ad824e525afb61efbd1bc70cccae00374eb976f77b9a9234ec; automatic layout fit checks.",
+      "approved_by": "00 · Direction · recurring automation order 2026-11-05",
+      "distribution": "PANEL_DOWNLOAD_AUTHORIZED_BY_DIRECTION · NO_SOCIAL_AUTO_PUBLISH · NOT_NFL_LICENSE",
+      "output_file": "quiniela-control/exports/w13-results-final.png",
+      "renderer_template_node": "3893:228543",
+      "scoring_checksum": "eeabd8388b5283ad824e525afb61efbd1bc70cccae00374eb976f77b9a9234ec"
+    },
+    "weekly": {
+      "figma_qa": "PASS",
+      "direction_review": "PASS",
+      "export_verified": true,
+      "evidence": "Figma node 3894:240766; validated 9×14 private first-valid entries, dimensions verified, Figma immutable blob SHA checked; exported SHA256 fbb75ceb8fdc36fd537eac45705bd84f7797c5762b60c97b7b3ea7112a319e1e; source checksum eeabd8388b5283ad824e525afb61efbd1bc70cccae00374eb976f77b9a9234ec; automatic layout fit checks.",
+      "approved_by": "00 · Direction · recurring automation order 2026-11-05",
+      "distribution": "PANEL_DOWNLOAD_AUTHORIZED_BY_DIRECTION · NO_SOCIAL_AUTO_PUBLISH · NOT_NFL_LICENSE",
+      "output_file": "quiniela-control/exports/w13-ranking-weekly.png",
+      "renderer_template_node": "3894:240766",
+      "scoring_checksum": "eeabd8388b5283ad824e525afb61efbd1bc70cccae00374eb976f77b9a9234ec"
+    },
+    "season": {
+      "figma_qa": "PASS",
+      "direction_review": "PASS",
+      "export_verified": true,
+      "evidence": "Figma node 3894:244882; validated 9×14 private first-valid entries, dimensions verified, Figma immutable blob SHA checked; exported SHA256 1200ca94ecfeb1fef5b5b59141842ddf69584a5eb3f5af6a0a097962c491f797; source checksum eeabd8388b5283ad824e525afb61efbd1bc70cccae00374eb976f77b9a9234ec; automatic layout fit checks.",
+      "approved_by": "00 · Direction · recurring automation order 2026-11-05",
+      "distribution": "PANEL_DOWNLOAD_AUTHORIZED_BY_DIRECTION · NO_SOCIAL_AUTO_PUBLISH · NOT_NFL_LICENSE",
+      "output_file": "quiniela-control/exports/w13-ranking-season.png",
+      "renderer_template_node": "3894:244882",
+      "scoring_checksum": "eeabd8388b5283ad824e525afb61efbd1bc70cccae00374eb976f77b9a9234ec"
     }
   },
   "output_targets": {
-    "picks": "quiniela-control/exports/w13-picks-board.png"
+    "picks": "quiniela-control/exports/w13-picks-board.png",
+    "results": "quiniela-control/exports/w13-results-final.png",
+    "weekly": "quiniela-control/exports/w13-ranking-weekly.png",
+    "season": "quiniela-control/exports/w13-ranking-season.png"
   },
   "gate": "FIGMA_FROZEN_BASE + PRIVATE_SOURCE + LAYOUT_FIT + 04_AUTOMATED_QA_PASS · AUTO_PUBLISH_NO",
   "auto_publish": false
