@@ -229,20 +229,20 @@
       "id": "G14",
       "matchup": "DAL @ SEA",
       "time": "HORARIO OFICIAL · CDMX",
-      "status": "SCHEDULED",
-      "winner": null,
-      "score": null,
+      "status": "FINAL",
+      "winner": "SEA",
+      "score": "SEA 36–10 DAL",
       "kickoff_iso": "2026-12-08T01:15:00.000Z",
       "espn_event_id": "401873108"
     }
   ],
   "results": {
-    "final": 13,
+    "final": 14,
     "total": 14,
-    "status": "LIVE",
+    "status": "FINAL",
     "in_progress": 0,
     "ties": 0,
-    "scored": 13,
+    "scored": 14,
     "pushes": 0
   },
   "weekly_standings": [],
@@ -318,6 +318,6 @@
     "picks_visible": false,
     "original_picks_preserved": true
   },
-  "last_sync": "2026-12-07T07:49:38.157802+00:00",
+  "last_sync": "2026-12-08T04:19:30.828285+00:00",
   "results_source": "ESPN_NFL_COMPLETED_EVENT_SCOREBOARD"
 }
