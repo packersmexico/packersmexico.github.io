@@ -245,8 +245,118 @@
     "scored": 14,
     "pushes": 0
   },
-  "weekly_standings": [],
-  "season_standings": [],
+  "weekly_standings": [
+    {
+      "name": "JENNI",
+      "correct": 12,
+      "wrong": 2,
+      "status": "VALID"
+    },
+    {
+      "name": "DR PALMA",
+      "correct": 9,
+      "wrong": 5,
+      "status": "VALID"
+    },
+    {
+      "name": "EL DOC",
+      "correct": 9,
+      "wrong": 5,
+      "status": "VALID"
+    },
+    {
+      "name": "IBRACHO",
+      "correct": 9,
+      "wrong": 5,
+      "status": "VALID"
+    },
+    {
+      "name": "RODRI",
+      "correct": 9,
+      "wrong": 5,
+      "status": "VALID"
+    },
+    {
+      "name": "ALEX",
+      "correct": 8,
+      "wrong": 6,
+      "status": "VALID"
+    },
+    {
+      "name": "ARI",
+      "correct": 7,
+      "wrong": 7,
+      "status": "VALID"
+    },
+    {
+      "name": "LALO",
+      "correct": 7,
+      "wrong": 7,
+      "status": "VALID"
+    },
+    {
+      "name": "LUIS C.",
+      "correct": 7,
+      "wrong": 7,
+      "status": "VALID"
+    }
+  ],
+  "season_standings": [
+    {
+      "name": "RODRI",
+      "correct": 132,
+      "wrong": 60,
+      "status": "VALID"
+    },
+    {
+      "name": "EL DOC",
+      "correct": 129,
+      "wrong": 63,
+      "status": "VALID"
+    },
+    {
+      "name": "IBRACHO",
+      "correct": 129,
+      "wrong": 63,
+      "status": "VALID"
+    },
+    {
+      "name": "ALEX",
+      "correct": 126,
+      "wrong": 66,
+      "status": "VALID"
+    },
+    {
+      "name": "DR PALMA",
+      "correct": 120,
+      "wrong": 72,
+      "status": "VALID"
+    },
+    {
+      "name": "LUIS C.",
+      "correct": 117,
+      "wrong": 75,
+      "status": "VALID"
+    },
+    {
+      "name": "JENNI",
+      "correct": 116,
+      "wrong": 76,
+      "status": "VALID"
+    },
+    {
+      "name": "ARI",
+      "correct": 110,
+      "wrong": 82,
+      "status": "VALID"
+    },
+    {
+      "name": "LALO",
+      "correct": 101,
+      "wrong": 91,
+      "status": "VALID"
+    }
+  ],
   "season_base_before_week": [
     {
       "name": "RODRI",
@@ -304,7 +414,7 @@
     }
   ],
   "production": {
-    "package_status": "W13 OPEN · W12 SCORING PENDING",
+    "package_status": "W13 FINAL · RANKINGS_VERIFIED_PRIVATE · FIGMA_QA_PENDING",
     "auto_publish": false
   },
   "bye_teams": [
@@ -314,10 +424,12 @@
     "NYJ"
   ],
   "scoring": {
-    "status": "NOT_STARTED",
-    "picks_visible": false,
-    "original_picks_preserved": true
+    "status": "COMPLETE",
+    "checksum": "eeabd8388b5283ad824e525afb61efbd1bc70cccae00374eb976f77b9a9234ec",
+    "source": "REDIS_FIRST_VALID_BACKEND",
+    "original_picks_preserved": true,
+    "picks_visible": false
   },
-  "last_sync": "2026-12-08T04:19:30.828285+00:00",
+  "last_sync": "2026-12-08T05:27:17.434132+00:00",
   "results_source": "ESPN_NFL_COMPLETED_EVENT_SCOREBOARD"
 }
