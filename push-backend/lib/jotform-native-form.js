@@ -14,7 +14,7 @@ const rosterLabel=s=>{
  return /^(?:participant|participante)\s*\*?$/i.test(plain(cardLabel?.[1]??s));
 };
 const teamValue=(value,name,code)=>[name,code].includes(plain(value||'').toUpperCase());
-const fixedCopy=text=>/(?:\s*:\s*(?:PACKERS\s+)?GB|\s+[—–-]\s+fixed to GB; informational only, no pick required or editable alternative\.)$/i.test(plain(text));
+const fixedCopy=text=>/(?:\s*:\s*(?:PACKERS\s+)?GB|\s+[—–-]\s+fixed to GB; informational only, no pick required or editable alternative\.|\s+[—–-]\s+fixed selection:\s*GB\s*\(read-only\))$/i.test(plain(text));
 const textNodes=body=>[...body.matchAll(/<div\b([^>]*)>([^<>]*)<\/div>/gi)]
  .filter(m=>attrs(m[1])['data-component']==='text'||/\bform-html\b/.test(attrs(m[1]).class||''))
  .map(m=>m[2]);
@@ -32,13 +32,17 @@ export function readNativeFormMap(html,manifest){
  const games=[];
  for(const row of rows){
   const label=labels(row.body).map(gameText).find(Boolean);
-  const staticText=textNodes(row.body).find(x=>gameText(x));
+  // Jotform may wrap a display-only fixed pick in nested paragraph/span markup.
+  // Accept only an entire labelled fixed-GB statement in a text-only row.
+  const nestedFixed=row.type==='control_text'&&inputs(row.body).length===0&&
+    gameText(row.body)&&fixedCopy(row.body)?plain(row.body):null;
+  const staticText=textNodes(row.body).find(x=>gameText(x))||nestedFixed;
   const match=label||gameText(staticText||'');
   if(!match)continue;
   const [,order,away,home]=match;
   const id='G'+order,matchup=away.toUpperCase()+' @ '+home.toUpperCase();
-  const game=manifest.games[games.length];
-  if(!game||game.id!==id||game.matchup!==matchup||id!=='G'+String(games.length+1).padStart(2,'0')||
+  const game=manifest.games.find(g=>g.id===id);
+  if(!game||game.id!==id||game.matchup!==matchup||games.some(g=>g.id===id)||
      row.qid===participant.qid||games.some(g=>g.question===row.qid))
     throw Error('SCHEDULED_PUBLIC_GAME_MAP_MISMATCH');
   const prefix='q'+row.qid+'_';
@@ -67,5 +71,9 @@ export function readNativeFormMap(html,manifest){
   games.push(result);
  }
  if(games.length!==manifest.games.length)throw Error('SCHEDULED_PUBLIC_QID_COUNT_OR_ORDER');
+ // Provider DOM order can differ from visible game order. Canonicalize by
+ // validated unique GID only; never infer a missing QID or matchup.
+ games.sort((a,b)=>a.id.localeCompare(b.id));
+ if(games.some((g,i)=>g.id!==manifest.games[i].id))throw Error('SCHEDULED_PUBLIC_QID_COUNT_OR_ORDER');
  return {participantQuestion:participant.qid,games};
 }
