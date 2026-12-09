@@ -7,6 +7,7 @@ No selections, submission identifiers, credentials or raw answer matrices are sa
 in Git; outputs are public PNGs only when all their gates are satisfied.
 """
 import argparse
+import base64
 import datetime as dt
 import hashlib
 import io
@@ -193,28 +194,43 @@ def approved_week10_corrections(week, kind, games, matrix):
         matrix[person][i]={"id":"G06","team":"IND"}
     return {"approval_id":manifest["approval_id"],"exceptions":entries,"preserved_originals":True}
 
+def w14_special_base():
+    definition=load_json(ROOT/"templates"/"quiniela-w14-1923-picks.json")
+    if (definition.get("schema")!="PMX_QUINIELA_W14_SPECIAL_FIGMA_V1" or
+        definition.get("week")!=14 or definition.get("mode")!="picks" or definition.get("games")!=15):
+        raise RuntimeError("W14_SPECIAL_CONTRACT_INVALID")
+    blob=base64.b64decode(definition["png_base64"],validate=True)
+    if git_blob_sha(blob)!=definition["git_blob"]:raise RuntimeError("W14_SPECIAL_FIGMA_BLOB_INTEGRITY")
+    image=Image.open(io.BytesIO(blob)).convert("RGBA")
+    if image.size!=(1600,2000):raise RuntimeError("W14_SPECIAL_FIGMA_DIMENSIONS")
+    return image,definition
+
 def game_board(week,mode,games,matrix,bye):
     n=len(games)
     if n not in (13,14,15,16):raise RuntimeError("UNSUPPORTED_FIGMA_ROWS_"+str(n))
-    image,definition=frozen("grid",n)
+    special=week==14 and mode=="picks"
+    if special and n!=15:raise RuntimeError("W14_SPECIAL_ROW_COUNT")
+    image,definition=w14_special_base() if special else frozen("grid",n)
+    palette=definition["palette"] if special else {"dark":DARK,"gold":GOLD,"cream":CREAM,"muted":MUTED}
     d=ImageDraw.Draw(image)
     display=font("bebas",69)
     mont20=font("mont",20)
     mont16=font("mont",16)
     mont17=font("mont",17)
     label=("PICKS · WEEK " if mode=="picks" else "RESULTADOS · WEEK ")+str(week)
-    d.rectangle((75,248,1400,373),fill=DARK)
-    text_checked(d,(80,252),label,display,CREAM,1295)
+    d.rectangle((75,248,1400,373),fill=palette["dark"])
+    text_checked(d,(80,252),label,display,palette["cream"],1295)
     note=("9/9 PARTICIPANTES · "+str(9*n)+" PRONÓSTICOS"
           if mode=="picks" else str(n)+"/"+str(n)+" PARTIDOS FINALIZADOS")
-    text_checked(d,(80,353),note,mont20,GOLD,1360)
+    if special:note="1923 CLASSIC · "+note
+    text_checked(d,(80,353),note,mont20,palette["gold"],1360)
     logos={}
     for i,g in enumerate(games):
         y0=486+i*(1288/n)
         cy=y0+(1288/n)/2
-        text_checked(d,(98,round(y0+12)),g["id"]+" · "+g["matchup"],mont20,CREAM,296)
+        text_checked(d,(98,round(y0+12)),g["id"]+" · "+g["matchup"],mont20,palette["cream"],296)
         subtitle=str(g.get("score")) if mode=="final" and g.get("score") else kickoff(g)
-        text_checked(d,(98,round(y0+44)),subtitle,mont16,MUTED,296)
+        text_checked(d,(98,round(y0+44)),subtitle,mont16,palette["muted"],296)
         for j,name in enumerate(ROSTER):
             cell=matrix[name][i]
             icon=logo(cell["team"],logos)
@@ -222,7 +238,7 @@ def game_board(week,mode,games,matrix,bye):
             image.alpha_composite(icon,(round(x-icon.width/2),round(cy-icon.height/2)))
             if mode=="final":badge(d,x+29,round(cy-19),cell["result"])
     byes="BYE · "+(" · ".join(bye) if bye else "NINGUNO")
-    text_checked(d,(82,1840),byes,mont20,GOLD,1435)
+    text_checked(d,(82,1840),byes,mont20,palette["gold"],1435)
     # Internal provenance belongs in the QA manifest, never in the social PNG.
     return image,definition,9*n
 
@@ -409,6 +425,8 @@ def self_test():
         height=1288/n
         assert height>=80 and 486+height*n<=1774.01
     for kind in ("weekly","season"):assert frozen(kind)[0].size==(1080,1350)
+    assert w14_special_base()[0].size==(1600,2000)
+    assert w14_special_base()[1]["node_id"]=="4380:265312"
     assert len(ROSTER)==9 and len(set(ROSTER))==9
     for n in (13,14,15,16):
         assert 9*n in (117,126,135,144)
@@ -429,6 +447,10 @@ def self_test():
             f=game_board(9,"final",games,matrix,["PIT","TEN"])
             assert p[0].size==f[0].size==(1600,2000)
             assert p[2]==f[2]==9*n
+            if n==15:
+                assert game_board(14,"picks",games,matrix,["AZ","DAL"])[1]["node_id"]=="4380:265312"
+                assert game_board(14,"final",games,matrix,["AZ","DAL"])[1]["node_id"]==frozen_catalog["grid"]["15"]["node_id"]
+                assert game_board(15,"picks",games,matrix,["AZ","DAL"])[1]["node_id"]==frozen_catalog["grid"]["15"]["node_id"]
             assert ranking("weekly",9,games,rankings)[0].size==(1080,1350)
             assert ranking("season",9,games,rankings)[0].size==(1080,1350)
     finally:
