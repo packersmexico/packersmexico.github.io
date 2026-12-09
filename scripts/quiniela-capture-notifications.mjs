@@ -125,6 +125,22 @@ async function main(){
   console.log('PMX_CAPTURE_ALERT_GATE',JSON.stringify({week:d.week,verified:d.count,total:d.total,
     pending:d.pending.length,first_valid_integrity:'PASS',deadline:config.deadline}));
   let accepted=0,partial=0;
+  // Opening is eligible only after the public stable link has the SAME active
+  // canonical week and the existing live FIRST_VALID backend passes validation.
+  // Use the milestone route's exact event key for deduplicated delivery.
+  if(d.week>=14&&config.opened_at&&d.count<d.total){
+    const pub=await fetchJson(PANEL+'capture-config.json?t='+Date.now());
+    if(pub.ok&&Number(pub.data.week_number)===d.week&&pub.data.status==='OPEN'&&
+       String(pub.data.form_id)===String(config.form_id)&&pub.data.deadline===config.deadline){
+      const close=mexicoParts(deadline);
+      const clock=String(close.hour).padStart(2,'0')+':'+String(close.minute).padStart(2,'0');
+      const payload={kind:'OPEN',week:d.week,eventKey:'W'+d.week+'_OPEN',
+        title:'PACKERS MÉXICO · QUINIELA W'+d.week+' ABIERTA',
+        body:(d.week===14?'1923 CLASSIC · ':'')+'Formulario listo. Cierre '+close.date+' a las '+clock+' CDMX. Envía tus picks.',
+        url:CAPTURE,tag:'pmx-quiniela-w'+d.week+'-open'};
+      if(await notify(payload,secret))accepted++;else partial++;
+    }else console.warn('PMX_OPEN_PUSH_HOLD_PUBLIC_POINTER',d.week);
+  }
   // IMPORTANT: The webhook path uses this exact event key and Redis sent-key.
   // Duplicate cron retries and eventual webhook delivery cannot double-send.
   for(const name of d.verified){
