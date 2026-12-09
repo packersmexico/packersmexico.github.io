@@ -44,7 +44,12 @@ export function readNativeFormMap(html,manifest){
   const nestedFixed=row.type==='control_text'&&inputs(row.body).length===0
     ?candidates.find(x=>gameText(x)&&fixedCopy(x)):null;
   const staticText=nestedFixed||textNodes(row.body).find(x=>gameText(x));
-  const match=label||gameText(staticText||'');
+  // Card layout renders the question in a heading/span rather than a
+  // label, and required accessibility text may precede the heading.
+  const cardGame=[...bodyText.matchAll(/<(?:span|div|h[1-6]|p)\b[^>]*>([^<>]+)<\/(?:span|div|h[1-6]|p)>/gi)]
+    .map(m=>gameText(m[1])).find(Boolean);
+  const rowGame=plain(bodyText).match(/\bG(\d{2})\s*[·.:-]?\s*([A-Z0-9]+)\s*@\s*([A-Z0-9]+)(?=\s|[:·.\-(–—]|$)/i);
+  const match=label||gameText(staticText||'')||cardGame||(row.type==='control_radio'?rowGame:null);
   if(!match)continue;
   const [,order,away,home]=match;
   const id='G'+order,matchup=away.toUpperCase()+' @ '+home.toUpperCase();
