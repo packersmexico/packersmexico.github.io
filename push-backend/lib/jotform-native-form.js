@@ -20,8 +20,9 @@ const textNodes=body=>[...body.matchAll(/<div\b([^>]*)>([^<>]*)<\/div>/gi)]
  .map(m=>m[2]);
 
 export function readNativeFormMap(html,manifest){
- const rows=[...html.matchAll(/(<li\b[^>]*\bid="(?:id|cid)_(\d+)"[^>]*>)([\s\S]*?)<\/li>/gi)]
-  .map(m=>({qid:m[2],type:attrs(m[1])['data-type'],body:m[3]}));
+ // Accept provider attribute quoting and use real row IDs, never inferred IDs.
+ const rows=[...html.matchAll(/(<li\b[^>]*\bid\s*=\s*(?:"(?:id|cid)_(\d+)"|'(?:id|cid)_(\d+)')[^>]*>)([\s\S]*?)<\/li>/gi)]
+  .map(m=>({qid:m[2]||m[3],type:attrs(m[1])['data-type'],body:m[4]}));
  const selectors=rows.filter(x=>x.type==='control_dropdown'&&labels(x.body).some(rosterLabel));
  if(selectors.length!==1)throw Error('SCHEDULED_PUBLIC_ROSTER_MISMATCH');
  const participant=selectors[0];
@@ -34,9 +35,15 @@ export function readNativeFormMap(html,manifest){
   const label=labels(row.body).map(gameText).find(Boolean);
   // Jotform may wrap a display-only fixed pick in nested paragraph/span markup.
   // Accept only an entire labelled fixed-GB statement in a text-only row.
-  const nestedFixed=row.type==='control_text'&&inputs(row.body).length===0&&
-    gameText(row.body)&&fixedCopy(row.body)?plain(row.body):null;
-  const staticText=textNodes(row.body).find(x=>gameText(x))||nestedFixed;
+  // Fixed information can live in a paragraph, label or a nested div, with
+  // surrounding accessibility text. Inspect complete text elements, not scripts.
+  const bodyText=row.body.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'').replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi,'');
+  const candidates=[...textNodes(bodyText),...labels(bodyText),
+    ...[...bodyText.matchAll(/<(?:p|span|div|strong)\b[^>]*>([^<>]+)<\/(?:p|span|div|strong)>/gi)].map(m=>m[1]),
+    plain(bodyText)];
+  const nestedFixed=row.type==='control_text'&&inputs(row.body).length===0
+    ?candidates.find(x=>gameText(x)&&fixedCopy(x)):null;
+  const staticText=nestedFixed||textNodes(row.body).find(x=>gameText(x));
   const match=label||gameText(staticText||'');
   if(!match)continue;
   const [,order,away,home]=match;
@@ -70,7 +77,12 @@ export function readNativeFormMap(html,manifest){
   }
   games.push(result);
  }
- if(games.length!==manifest.games.length)throw Error('SCHEDULED_PUBLIC_QID_COUNT_OR_ORDER');
+ if(games.length!==manifest.games.length){
+  // Only sanitized public structure; no answers, secrets or submission IDs.
+  const missing=manifest.games.filter(g=>!games.some(x=>x.id===g.id)).map(g=>g.id);
+  console.warn('PMX_NATIVE_FORM_MAP_HOLD',JSON.stringify({missing,matched:games.map(g=>g.id),rows:rows.map(row=>({qid:row.qid,type:row.type||'UNKNOWN',label:labels(row.body).map(gameText).find(Boolean)?.[1]||null,input_count:inputs(row.body).length,has_fixed_copy:fixedCopy(row.body),has_fixed_marker:/G\d{2}\s+[^<]*PACKERS\s+GB/i.test(plain(row.body))}))}));
+  throw Error('SCHEDULED_PUBLIC_QID_COUNT_OR_ORDER_'+missing.join('_'));
+ }
  // Provider DOM order can differ from visible game order. Canonicalize by
  // validated unique GID only; never infer a missing QID or matchup.
  games.sort((a,b)=>a.id.localeCompare(b.id));
