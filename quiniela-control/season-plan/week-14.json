@@ -6,7 +6,7 @@
   "source_comparison": "ESPN_PUBLIC_SCHEDULE_MATCHUPS_WITH_NFL_OFFICIAL_BYE_AND_TEAM_COVERAGE",
   "espn_url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=14&limit=100",
   "generated_at": "2026-11-05T03:52:42.436Z",
-  "status": "STAGED_FORM_DISABLED_QA_PASS",
+  "status": "ACTIVATED_FORM_ENABLED",
   "public_form_status": "DISABLED_VERIFIED",
   "roster": [
     "EL DOC",
@@ -241,5 +241,7 @@
     "provider_oauth_evidence": "Jotform OAuth edit_form scheduled a SINGLE availability window and fetch readback confirmed; 2026-11-17",
     "trust_boundary": "Provider acceptance is separate from canonical FIRST_VALID/Redis; no raw picks published",
     "auto_publish_social": false
-  }
+  },
+  "form_status": "ENABLED",
+  "opened_at": "2026-12-09T04:46:54.166Z"
 }
