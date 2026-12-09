@@ -124,6 +124,23 @@ async function main(){
     console.warn('::warning::PMX_OPERATOR_PUSH_DEVICE_REGISTRATION_REQUIRED');
   console.log('PMX_CAPTURE_ALERT_GATE',JSON.stringify({week:d.week,verified:d.count,total:d.total,
     pending:d.pending.length,first_valid_integrity:'PASS',deadline:config.deadline}));
+  // Direction-authorized one-off invitation, 2026-12-09, Rodrigo only.
+  // Existing isolated delivery route; Redis deduplicates retries.
+  if(d.week===14&&mexicoParts(now).date==='2026-12-09'&&rodrigoReady&&
+     String(config.form_id)==='263083449615058'&&now<deadline){
+    const eventKey='DEVICE_TEST_W14_RODRIGO_INVITATION_20261209';
+    const result=await fetchJson(API+'notify',{
+      method:'POST',headers:{Authorization:'Bearer '+secret,'Content-Type':'application/json'},
+      body:JSON.stringify({eventKey,testOperator:'RODRIGO',
+        title:'PACKERS MÉXICO · QUINIELA W14 ABIERTA',
+        body:'Rodrigo, ya está abierta la Quiniela 1923 Classic. ¡Completa tus picks! Cierre mañana jueves 10 de diciembre, 16:00 CDMX. Toca aquí para llenar el formulario.',
+        url:'https://form.jotform.com/263083449615058',
+        tag:'pmx-w14-rodrigo-invitation-20261209'})
+    });
+    const deliveries=(result.data?.deliveries||[]).map(x=>({operator:x.operator,status:x.status,sentAt:x.sentAt}));
+    assert(deliveries.every(x=>x.operator==='RODRIGO'),'TARGETED_INVITATION_WRONG_RECIPIENT');
+    console.log('PMX_W14_RODRIGO_INVITATION_RECEIPT',JSON.stringify({eventKey,http:result.status,deliveries}));
+  }
   let accepted=0,partial=0;
   // Opening is eligible only after the public stable link has the SAME active
   // canonical week and the existing live FIRST_VALID backend passes validation.
