@@ -1,0 +1,32 @@
+{
+  "schema": "PMX_QUINIELA_FIGMA_STAGE_V2",
+  "week": 14,
+  "season": 2026,
+  "state": "PANEL_DOWNLOAD_AUTHORIZED_BY_DIRECTION",
+  "file_key": "RAoegEENwTH2L7gb3yydIq",
+  "rights": {
+    "auto_publish": false,
+    "limitation": "Direction approves private-to-panel exports only, not NFL license or social-media autopublishing."
+  },
+  "qa": {
+    "picks_visual_review": "PASS · FROZEN_FIGMA_TEMPLATE_QA · 9×15 private first-valid entries, dimensions verified, Figma immutable blob SHA checked"
+  },
+  "asset_approvals": {
+    "picks": {
+      "figma_qa": "PASS",
+      "direction_review": "PASS",
+      "export_verified": true,
+      "evidence": "Figma node 4380:265312; validated 9×15 private first-valid entries, dimensions verified, Figma immutable blob SHA checked; exported SHA256 1f12c3405bbd33c7b4c64a539cd01ad19384a734f63e7d81ddc6ce368c477422; source checksum 4550dd052df5df2681acff8c8a5b56383d8caf1d4ad38f5dd0ab04134f1a9da8; automatic layout fit checks.",
+      "approved_by": "00 · Direction · recurring automation order 2026-11-05",
+      "distribution": "PANEL_DOWNLOAD_AUTHORIZED_BY_DIRECTION · NO_SOCIAL_AUTO_PUBLISH · NOT_NFL_LICENSE",
+      "output_file": "quiniela-control/exports/w14-picks-board.png",
+      "renderer_template_node": "4380:265312",
+      "scoring_checksum": "4550dd052df5df2681acff8c8a5b56383d8caf1d4ad38f5dd0ab04134f1a9da8"
+    }
+  },
+  "output_targets": {
+    "picks": "quiniela-control/exports/w14-picks-board.png"
+  },
+  "gate": "FIGMA_FROZEN_BASE + PRIVATE_SOURCE + LAYOUT_FIT + 04_AUTOMATED_QA_PASS · AUTO_PUBLISH_NO",
+  "auto_publish": false
+}
