@@ -65,6 +65,39 @@ function confirmDeadline(utc){
  // Mexico City is permanently UTC-6 in the 2026 regular season.
  return new Date(Math.floor((t-3*3600000)/3600000)*3600000).toISOString();
 }
+// Persist only certified aggregate progress, never answer matrices or IDs.
+// A stale backend read must not erase an already published valid participant.
+export function openProgress(config,snapshot,live,cut,stamp){
+ invariant(config.status==='OPEN'&&snapshot.week_number===config.week_number&&
+   String(snapshot.capture?.form_id)===String(config.form_id)&&snapshot.capture?.status==='OPEN'&&
+   String(live.form_id)===String(config.form_id)&&Number(live.week)===config.week_number,
+   'OPEN_PROGRESS_CONTRACT_MISMATCH');
+ const expected=9*snapshot.games.length;
+ invariant(Number(config.expected_picks)===expected&&
+   Number(live.private_picks_count)===cut.n*snapshot.games.length&&
+   Number(live.private_picks_complete_records)===cut.n&&
+   (cut.n===0||live.backend_status==='LIVE_FIRST_VALID_VERIFIED'),
+   'OPEN_PROGRESS_PRIVATE_INTEGRITY');
+ const names=ROSTER.filter(n=>cut.names.includes(n));
+ const prior=config.submission_integrity?.received_names||[];
+ const priorSnapshot=snapshot.capture.submission_integrity?.received_names||[];
+ invariant(cut.n>=Number(config.complete||0)&&cut.n>=Number(snapshot.capture.complete||0)&&
+   [...prior,...priorSnapshot].every(n=>names.includes(n)),'OPEN_PROGRESS_REGRESSION');
+ const changed=config.complete!==cut.n||snapshot.capture.complete!==cut.n||
+   config.received_picks!==Number(live.private_picks_count)||
+   snapshot.capture.received_picks!==Number(live.private_picks_count)||
+   names.some(n=>!prior.includes(n)||!priorSnapshot.includes(n))||
+   snapshot.participants.some(p=>p.status!==(names.includes(p.name)?'COMPLETE_VERIFIED':'PENDING_FIRST_VALID'));
+ if(!changed)return null;
+ const integrity={...config.submission_integrity,status:cut.n?'PARTIAL_VERIFIED':'AWAITING_FIRST_VALID',
+   received_names:names,private_picks_count:Number(live.private_picks_count),first_valid_only:true,
+   locked_picks_immutable:true,picks_visible:false,evidence_form_id:config.form_id};
+ const next={...config,complete:cut.n,unique_participants:cut.n,received_picks:Number(live.private_picks_count),
+   missing_picks:expected-Number(live.private_picks_count),missing_participants:ROSTER.filter(n=>!names.includes(n)),
+   submission_integrity:integrity,last_sync:stamp};
+ return {config:next,snapshot:{...snapshot,capture:{...snapshot.capture,...next},
+   participants:ROSTER.map(name=>({name,status:names.includes(name)?'COMPLETE_VERIFIED':'PENDING_FIRST_VALID'}))}};
+}
 export {canClose,confirmDeadline};
 async function main(){
  if(process.argv.includes('--self-test')){
@@ -75,7 +108,16 @@ async function main(){
   invariant(confirmDeadline('2026-11-13T01:15:00Z')==='2026-11-12T22:00:00.000Z','W10_DEADLINE');
   const flex={release_gate:{flex_or_tbd_revalidation_required:true},flex_schedule_verified:false,games:[{schedule_precision:'TBD_FLEX_WINDOW'}]};
   invariant(!(flex.flex_schedule_verified && flex.games.every(g=>g.schedule_precision==='OFFICIAL_CONFIRMED')),'FLEX_MUST_HOLD');
-  console.log('PASS W9-W18: first-valid closing, deadline, 9/9, no premature rollover');return;
+  const cfg={...sample,week_number:14,status:'OPEN',form_id:'263083449615058',complete:0,received_picks:0,submission_integrity:{received_names:[]}};
+  const snap={week_number:14,capture:{...cfg},games:Array.from({length:15},(_,i)=>({id:i+1})),participants:ROSTER.map(name=>({name,status:'PENDING_FIRST_VALID'}))};
+  const live={week:14,form_id:cfg.form_id,verified_count:1,verified_participants:[{name:'IBRACHO'}],private_picks_count:15,private_picks_complete_records:1,backend_status:'LIVE_FIRST_VALID_VERIFIED'};
+  const cut=canClose(cfg,live,Date.parse('2026-11-04T12:00:00Z'));
+  const p=openProgress(cfg,snap,live,cut,'2026-11-04T12:00:00Z');
+  invariant(p.config.complete===1&&p.config.received_picks===15&&p.config.missing_picks===120&&p.snapshot.participants.find(x=>x.name==='IBRACHO').status==='COMPLETE_VERIFIED'&&p.config.status==='OPEN','PARTIAL_PERSIST_QA');
+  invariant(openProgress(p.config,p.snapshot,live,cut,'2026-11-04T12:01:00Z')===null,'PARTIAL_IDEMPOTENCE');
+  let regression=false;try{openProgress(p.config,p.snapshot,{...live,private_picks_count:0,private_picks_complete_records:0},{n:0,names:[]},'2026-11-04T12:02:00Z');}catch(e){regression=e.message==='OPEN_PROGRESS_REGRESSION';}
+  invariant(regression,'PARTIAL_REGRESSION_REJECTED');
+  console.log('PASS W9-W18: first-valid closing, deadline, 9/9, no premature rollover, partial progress persistence and monotonicity');return;
  }
  invariant(process.env.GITHUB_ACTIONS==='true','GH_ACTIONS_ONLY');
  const config=read('capture-config.json');
@@ -98,7 +140,14 @@ async function main(){
     'CLOSURE_READBACK_NOT_VERIFIED');
   const cut=canClose(config,live,now);
   console.log('PMX_CAPTURE_2026',JSON.stringify({week:current,verified:cut.n,deadline:config.deadline,due:cut.due,complete:cut.complete}));
-  if(!cut.due)return;
+  if(!cut.due){
+   const progress=openProgress(config,read('weeks/'+tag(current)),live,cut,isoNow());
+   if(progress){
+    save('capture-config.json',progress.config);save('weeks/'+tag(current),progress.snapshot);
+    console.log('PMX_OPEN_PROGRESS_PERSIST_READY',JSON.stringify({week:current,verified:cut.n,picks:Number(live.private_picks_count),picks_visible:false}));
+   }
+   return;
+  }
   // For a Direction-approved single provider-native window, no management key
   // is required: Jotform enforces the availability window and FIRST_VALID is
   // protected by the canonical server-side deadline. Other forms retain the
