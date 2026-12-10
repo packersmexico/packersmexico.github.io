@@ -10,14 +10,12 @@
   "deadline_label": "CIERRE AUTOMÁTICO · 2026-12-10T22:00:00.000Z",
   "stable_url": "https://packersmexico.github.io/quiniela-control/captura/",
   "form_status": "OPEN_UNTIL_NATIVE_END",
-  "complete": 1,
+  "complete": 3,
   "total": 9,
   "expected_picks": 135,
-  "received_picks": 15,
-  "missing_picks": 120,
+  "received_picks": 45,
+  "missing_picks": 90,
   "missing_participants": [
-    "EL DOC",
-    "ARI",
     "LALO",
     "ALEX",
     "LUIS C.",
@@ -32,9 +30,11 @@
   "submission_integrity": {
     "status": "PARTIAL_VERIFIED",
     "received_names": [
+      "EL DOC",
+      "ARI",
       "IBRACHO"
     ],
-    "private_picks_count": 15,
+    "private_picks_count": 45,
     "first_valid_only": true,
     "picks_visible": false,
     "locked_picks_immutable": true,
@@ -42,13 +42,13 @@
   },
   "locked_submissions": {},
   "duplicate_count": 0,
-  "unique_participants": 1,
+  "unique_participants": 3,
   "invitado": "OFF",
   "source_schedule": "https://www.nfl.com/schedules/2026/by-week/week-14",
   "webhook_status": "POLLING_RECONCILIATION_10MIN",
   "open_basis": "AUTO_FINAL_AND_JOTFORM_NATIVE_WINDOW_QA",
   "opened_at": "2026-12-09T04:46:54.165Z",
-  "last_sync": "2026-12-10T02:23:06.137Z",
+  "last_sync": "2026-12-10T16:00:26.364Z",
   "closure_basis": null,
   "closed_at": null
 }
