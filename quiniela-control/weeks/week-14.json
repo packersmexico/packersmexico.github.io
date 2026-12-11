@@ -103,9 +103,9 @@
       "matchup": "MIN @ NE",
       "time": "HORARIO OFICIAL · CDMX",
       "kickoff_iso": "2026-12-11T01:15:00.000Z",
-      "status": "SCHEDULED",
+      "status": "IN_PROGRESS",
       "winner": null,
-      "score": null,
+      "score": "MIN 10–6 NE",
       "espn_event_id": "401873109"
     },
     {
@@ -252,8 +252,8 @@
   "results": {
     "final": 0,
     "total": 15,
-    "status": "SCHEDULED",
-    "in_progress": 0,
+    "status": "LIVE",
+    "in_progress": 1,
     "ties": 0,
     "scored": 0,
     "pushes": 0
@@ -328,5 +328,7 @@
     "status": "NOT_STARTED",
     "original_picks_preserved": true,
     "picks_visible": false
-  }
+  },
+  "last_sync": "2026-12-11T03:46:16.815900+00:00",
+  "results_source": "ESPN_NFL_COMPLETED_EVENT_SCOREBOARD"
 }
