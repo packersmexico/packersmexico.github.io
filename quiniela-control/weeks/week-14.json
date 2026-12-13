@@ -113,9 +113,9 @@
       "matchup": "ATL @ CLE",
       "time": "HORARIO OFICIAL · CDMX",
       "kickoff_iso": "2026-12-13T18:00:00.000Z",
-      "status": "SCHEDULED",
+      "status": "IN_PROGRESS",
       "winner": null,
-      "score": null,
+      "score": "ATL 0–7 CLE",
       "espn_event_id": "401873110"
     },
     {
@@ -123,9 +123,9 @@
       "matchup": "CHI @ MIA",
       "time": "HORARIO OFICIAL · CDMX",
       "kickoff_iso": "2026-12-13T18:00:00.000Z",
-      "status": "SCHEDULED",
+      "status": "IN_PROGRESS",
       "winner": null,
-      "score": null,
+      "score": "CHI 3–0 MIA",
       "espn_event_id": "401873111"
     },
     {
@@ -133,9 +133,9 @@
       "matchup": "DEN @ NYJ",
       "time": "HORARIO OFICIAL · CDMX",
       "kickoff_iso": "2026-12-13T18:00:00.000Z",
-      "status": "SCHEDULED",
+      "status": "IN_PROGRESS",
       "winner": null,
-      "score": null,
+      "score": "DEN 0–0 NYJ",
       "espn_event_id": "401873112"
     },
     {
@@ -143,9 +143,9 @@
       "matchup": "HOU @ WAS",
       "time": "HORARIO OFICIAL · CDMX",
       "kickoff_iso": "2026-12-13T18:00:00.000Z",
-      "status": "SCHEDULED",
+      "status": "IN_PROGRESS",
       "winner": null,
-      "score": null,
+      "score": "HOU 7–0 WAS",
       "espn_event_id": "401873113"
     },
     {
@@ -153,9 +153,9 @@
       "matchup": "IND @ PHI",
       "time": "HORARIO OFICIAL · CDMX",
       "kickoff_iso": "2026-12-13T18:00:00.000Z",
-      "status": "SCHEDULED",
+      "status": "IN_PROGRESS",
       "winner": null,
-      "score": null,
+      "score": "IND 0–0 PHI",
       "espn_event_id": "401873114"
     },
     {
@@ -163,9 +163,9 @@
       "matchup": "NO @ CAR",
       "time": "HORARIO OFICIAL · CDMX",
       "kickoff_iso": "2026-12-13T18:00:00.000Z",
-      "status": "SCHEDULED",
+      "status": "IN_PROGRESS",
       "winner": null,
-      "score": null,
+      "score": "NO 0–7 CAR",
       "espn_event_id": "401873115"
     },
     {
@@ -173,9 +173,9 @@
       "matchup": "TB @ BAL",
       "time": "HORARIO OFICIAL · CDMX",
       "kickoff_iso": "2026-12-13T18:00:00.000Z",
-      "status": "SCHEDULED",
+      "status": "IN_PROGRESS",
       "winner": null,
-      "score": null,
+      "score": "TB 0–0 BAL",
       "espn_event_id": "401873116"
     },
     {
@@ -183,9 +183,9 @@
       "matchup": "TEN @ DET",
       "time": "HORARIO OFICIAL · CDMX",
       "kickoff_iso": "2026-12-13T18:00:00.000Z",
-      "status": "SCHEDULED",
+      "status": "IN_PROGRESS",
       "winner": null,
-      "score": null,
+      "score": "TEN 0–0 DET",
       "espn_event_id": "401873117"
     },
     {
@@ -253,7 +253,7 @@
     "final": 1,
     "total": 15,
     "status": "LIVE",
-    "in_progress": 0,
+    "in_progress": 8,
     "ties": 0,
     "scored": 1,
     "pushes": 0
@@ -329,6 +329,6 @@
     "original_picks_preserved": true,
     "picks_visible": false
   },
-  "last_sync": "2026-12-11T08:26:07.170360+00:00",
+  "last_sync": "2026-12-13T18:18:46.743351+00:00",
   "results_source": "ESPN_NFL_COMPLETED_EVENT_SCOREBOARD"
 }
