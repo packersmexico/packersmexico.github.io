@@ -276,3 +276,32 @@ jobs:
         env:
           PMX_PUSH_SECRET: ${{ secrets.PMX_PUSH_SECRET }}
         run: bash scripts/run-quiniela-auto-render.sh final
+
+      - name: Refresh certified asset index after every score cycle
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          # The final renderer can legitimately no-op before MNF. Regenerate
+          # only the derived index from persisted canonical sources, even then.
+          # Never copy stale local state over a concurrent capture/render commit.
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3 4; do
+            git fetch origin main
+            git reset --hard origin/main
+            node scripts/refresh-quiniela-assets.mjs
+            git add -- quiniela-control/exports/asset-index.json
+            if git diff --cached --quiet; then
+              echo 'PMX_SCORE_ASSET_INDEX_ALREADY_CURRENT'
+              exit 0
+            fi
+            git commit -m 'Quiniela: synchronize certified asset index after score cycle [skip ci]'
+            if git push origin HEAD:main; then
+              echo 'PMX_SCORE_ASSET_INDEX_PERSISTED'
+              exit 0
+            fi
+            sleep 5
+          done
+          echo '::error::Derived asset index could not persist after four fresh-source attempts'
+          exit 1
