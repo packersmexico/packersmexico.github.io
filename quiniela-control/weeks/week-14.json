@@ -233,9 +233,9 @@
       "matchup": "BUF @ GB",
       "time": "HORARIO OFICIAL · CDMX",
       "kickoff_iso": "2026-12-14T01:20:00.000Z",
-      "status": "IN_PROGRESS",
-      "winner": null,
-      "score": "BUF 20–30 GB",
+      "status": "FINAL",
+      "winner": "BUF",
+      "score": "BUF 40–37 GB",
       "espn_event_id": "401873122"
     },
     {
@@ -250,12 +250,12 @@
     }
   ],
   "results": {
-    "final": 13,
+    "final": 14,
     "total": 15,
     "status": "LIVE",
-    "in_progress": 1,
+    "in_progress": 0,
     "ties": 0,
-    "scored": 13,
+    "scored": 14,
     "pushes": 0
   },
   "weekly_standings": [],
@@ -329,6 +329,6 @@
     "original_picks_preserved": true,
     "picks_visible": false
   },
-  "last_sync": "2026-12-14T03:41:37.799110+00:00",
+  "last_sync": "2026-12-14T08:11:06.645756+00:00",
   "results_source": "ESPN_NFL_COMPLETED_EVENT_SCOREBOARD"
 }
