@@ -243,19 +243,19 @@
       "matchup": "PIT @ JAX",
       "time": "HORARIO OFICIAL · CDMX",
       "kickoff_iso": "2026-12-15T01:15:00.000Z",
-      "status": "SCHEDULED",
-      "winner": null,
-      "score": null,
+      "status": "FINAL",
+      "winner": "JAX",
+      "score": "JAX 27–9 PIT",
       "espn_event_id": "401873123"
     }
   ],
   "results": {
-    "final": 14,
+    "final": 15,
     "total": 15,
-    "status": "LIVE",
+    "status": "FINAL",
     "in_progress": 0,
     "ties": 0,
-    "scored": 14,
+    "scored": 15,
     "pushes": 0
   },
   "weekly_standings": [],
@@ -329,6 +329,6 @@
     "original_picks_preserved": true,
     "picks_visible": false
   },
-  "last_sync": "2026-12-14T08:11:06.645756+00:00",
+  "last_sync": "2026-12-15T05:05:26.776489+00:00",
   "results_source": "ESPN_NFL_COMPLETED_EVENT_SCOREBOARD"
 }
