@@ -14,7 +14,7 @@ const rosterLabel=s=>{
  return /^(?:participant|participante)\s*\*?$/i.test(plain(cardLabel?.[1]??s));
 };
 const teamValue=(value,name,code)=>[name,code].includes(plain(value||'').toUpperCase());
-const fixedCopy=text=>/(?:\s*:\s*(?:PACKERS\s+)?GB|\s+[—–-]\s+fixed to GB; informational only, no pick required or editable alternative\.|\s+[—–-]\s+fixed selection:\s*GB\s*\(read-only\))$/i.test(plain(text));
+const fixedCopy=text=>/(?:\s*:\s*(?:PACKERS\s+)?GB|\s+[—–-]\s+GB|\s+[—–-]\s+fixed to GB; informational only, no pick required or editable alternative\.|\s+[—–-]\s+fixed selection:\s*GB\s*\(read-only\))$/i.test(plain(text));
 const textNodes=body=>[...body.matchAll(/<div\b([^>]*)>([^<>]*)<\/div>/gi)]
  .filter(m=>attrs(m[1])['data-component']==='text'||/\bform-html\b/.test(attrs(m[1]).class||''))
  .map(m=>m[2]);
