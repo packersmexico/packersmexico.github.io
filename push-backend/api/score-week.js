@@ -19,8 +19,8 @@ async function read(p,ref='main',request=fetch){
 export async function readWeekSources(week,{picks=false,request=fetch}={}){
  // Only the official main ref (never a client-supplied commit). Pin all
  // three reads together: the mutable raw alias can lag a freshly pushed close.
- let ref='main';
- if(picks){
+ let ref;
+ {
   let reply;
   try{
    const r=await request(GITHUB_REF+'?t='+Date.now(),{cache:'no-store',
@@ -28,9 +28,9 @@ export async function readWeekSources(week,{picks=false,request=fetch}={}){
      signal:AbortSignal.timeout(3000)});
    if(!r.ok)throw Error('REF_HTTP_'+r.status);
    reply=await r.json();
-  }catch{throw Error('PICKS_CANONICAL_REF_UNAVAILABLE');}
+  }catch{throw Error(picks?'PICKS_CANONICAL_REF_UNAVAILABLE':'CANONICAL_REF_UNAVAILABLE');}
   if(reply.ref!=='refs/heads/main'||reply.object?.type!=='commit'||!/^[a-f0-9]{40}$/.test(reply.object?.sha||''))
-   throw Error('PICKS_CANONICAL_REF_INVALID');
+   throw Error(picks?'PICKS_CANONICAL_REF_INVALID':'CANONICAL_REF_INVALID');
   ref=reply.object.sha;
  }
  const tag=w=>'week-'+String(w).padStart(2,'0')+'.json';
