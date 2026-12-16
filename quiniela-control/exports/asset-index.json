@@ -546,7 +546,7 @@
     "15": {
       "week": 15,
       "capture": {
-        "complete": 0,
+        "complete": 1,
         "total": 9,
         "window": "OPEN"
       },
