@@ -5,7 +5,14 @@ import {redis} from '../lib/redis.js';
 import {resolveParticipant,normalizeText} from '../lib/jotform-capture.js';
 import {assertWeekConfig,validateWeeklyPicks} from '../lib/weekly-capture.js';
 import {checksum} from '../lib/jotform-hydration.js';
-const ROOT='https://raw.githubusercontent.com/packersmexico/packersmexico.github.io/main/quiniela-control/';
+const REPO='packersmexico/packersmexico.github.io';
+async function canonicalRoot(){
+ const response=await fetch('https://api.github.com/repos/'+REPO+'/git/ref/heads/main?t='+Date.now(),{cache:'no-store',headers:{'User-Agent':'PMX-Quiniela-Reconcile','Accept':'application/vnd.github+json'},signal:AbortSignal.timeout(5000)});
+ if(!response.ok)throw Error('ACTIVE_CANONICAL_REF_UNAVAILABLE');
+ const head=await response.json();
+ if(head.ref!=='refs/heads/main'||head.object?.type!=='commit'||!/^[a-f0-9]{40}$/.test(head.object?.sha||''))throw Error('ACTIVE_CANONICAL_REF_INVALID');
+ return 'https://raw.githubusercontent.com/'+REPO+'/'+head.object.sha+'/quiniela-control/';
+}
 // Jotform REST created_at is a bare EST wall time in the active winter
 // schedule (provider docs and Week 12 receipts). Do not use the server zone.
 // https://www.jotform.com/answers/4661943-api-submission-date-is-in-what-time-zone
@@ -51,6 +58,7 @@ if(process.env.VERCEL_ENV!=='production')return {ok:false,status:'SKIP_NONPRODUC
 if(!process.env.PMX_JOTFORM_API_KEY)throw Error('JOTFORM_API_KEY_UNAVAILABLE');
 {
  try {
+  const ROOT=await canonicalRoot();
   const configResponse=await fetch(ROOT+'capture-config.json?t='+Date.now(),{cache:'no-store'});
   if(!configResponse.ok)throw Error('ACTIVE_CONFIG_UNAVAILABLE');
   const config=await configResponse.json();
