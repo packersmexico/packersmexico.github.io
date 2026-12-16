@@ -156,6 +156,20 @@ async function main(){
         body:(d.week===14?'1923 CLASSIC · ':'')+'Formulario listo. Cierre '+close.date+' a las '+clock+' CDMX. Envía tus picks.',
         url:CAPTURE,tag:'pmx-quiniela-w'+d.week+'-open'};
       if(await notify(payload,secret))accepted++;else partial++;
+      // Direction-authorized recovery notice, distinct from the original OPEN.
+      // Single event key per recipient; retries cannot duplicate the notice.
+      if(d.week===15&&String(config.form_id)==='263083991840060'&&
+         mexicoParts(now).date==='2026-12-15'&&now<deadline){
+        const formResponse=await fetch('https://form.jotform.com/263083991840060?t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(12000)});
+        const html=await formResponse.text();
+        if(formResponse.ok&&/G01\s*[·.:-]?\s*SF\s*@\s*LAC/i.test(html)&&/G16\s*[·.:-]?\s*NE\s*@\s*KC/i.test(html)&&/<(?:select|input)\b/i.test(html)){
+          const recovered={kind:'FORM_RECOVERED',week:15,eventKey:'W15_FORM_RECOVERED_20261215',
+            title:'PACKERS MÉXICO · QUINIELA W15 REACTIVADA',
+            body:'¡Formulario disponible nuevamente! Registra tus picks. Cierre jueves 17 de diciembre a las 16:00 CDMX. Toca aquí para participar.',
+            url:'https://form.jotform.com/263083991840060?open=20261215',tag:'pmx-w15-form-recovered-20261215'};
+          if(await notify(recovered,secret))accepted++;else partial++;
+        }else console.warn('PMX_RECOVERY_PUSH_HOLD_PUBLIC_FORM');
+      }
     }else console.warn('PMX_OPEN_PUSH_HOLD_PUBLIC_POINTER',d.week);
   }
   // IMPORTANT: The webhook path uses this exact event key and Redis sent-key.
