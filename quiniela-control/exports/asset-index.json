@@ -546,9 +546,9 @@
     "15": {
       "week": 15,
       "capture": {
-        "complete": 8,
+        "complete": 9,
         "total": 9,
-        "window": "OPEN"
+        "window": "CLOSED"
       },
       "results": {
         "final": 0,
@@ -556,7 +556,7 @@
       },
       "assets": {
         "picks": {
-          "state": "WAITING_EVENT",
+          "state": "QA_PENDING",
           "href": null,
           "expected": "picks-board.png",
           "size": "1600x2000"
