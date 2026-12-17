@@ -3,7 +3,7 @@
   "season": "2026",
   "week": "WEEK 15",
   "week_number": 15,
-  "snapshot_status": "OPEN_CAPTURE_NO_GAMES_STARTED",
+  "snapshot_status": "CLOSED_WAITING_NFL_FINAL",
   "schedule_source": "https://www.nfl.com/schedules/2026/by-week/week-15",
   "capture": {
     "season": "2026",
@@ -11,26 +11,24 @@
     "week_number": 15,
     "form_id": "263083991840060",
     "form_url": "https://form.jotform.com/263083991840060",
-    "status": "OPEN",
-    "window": "OPEN",
+    "status": "CLOSED",
+    "window": "CLOSED",
     "deadline": "2026-12-17T22:00:00.000Z",
     "deadline_label": "CIERRE AUTOMÁTICO · 2026-12-17T22:00:00.000Z",
     "stable_url": "https://packersmexico.github.io/quiniela-control/captura/",
-    "form_status": "OPEN_UNTIL_NATIVE_END",
-    "complete": 8,
+    "form_status": "SCHEDULED_WINDOW_ENDED",
+    "complete": 9,
     "total": 9,
     "expected_picks": 144,
-    "received_picks": 128,
-    "missing_picks": 16,
-    "missing_participants": [
-      "ALEX"
-    ],
+    "received_picks": 144,
+    "missing_picks": 0,
+    "missing_participants": [],
     "duplicate_policy": "FIRST_VALID_SUBMISSION_LOCKED_PER_PARTICIPANT",
     "default_green_bay_policy": "GB_FIXED_NON_EDITABLE",
     "default_green_bay_game_id": "G10",
     "default_green_bay_pick": "GB",
     "submission_integrity": {
-      "status": "PARTIAL_VERIFIED",
+      "status": "COMPLETE",
       "received_names": [
         "EL DOC",
         "ARI",
@@ -39,9 +37,10 @@
         "DR PALMA",
         "JENNI",
         "RODRI",
-        "IBRACHO"
+        "IBRACHO",
+        "ALEX"
       ],
-      "private_picks_count": 128,
+      "private_picks_count": 144,
       "first_valid_only": true,
       "picks_visible": false,
       "locked_picks_immutable": true,
@@ -49,15 +48,16 @@
     },
     "locked_submissions": {},
     "duplicate_count": 0,
-    "unique_participants": 8,
+    "unique_participants": 9,
     "invitado": "OFF",
     "source_schedule": "https://www.nfl.com/schedules/2026/by-week/week-15",
     "webhook_status": "POLLING_RECONCILIATION_10MIN",
     "open_basis": "AUTO_FINAL_AND_JOTFORM_NATIVE_WINDOW_QA",
     "opened_at": "2026-12-15T16:55:27.168Z",
-    "last_sync": "2026-12-17T19:53:54.866Z",
-    "closure_basis": null,
-    "closed_at": null
+    "last_sync": "2026-12-17T22:07:31.511Z",
+    "closure_basis": "AUTO_9_OF_9",
+    "closed_at": "2026-12-17T22:07:31.511Z",
+    "capture_status": "CLOSED_FIRST_VALID_9OF9"
   },
   "participants": [
     {
@@ -74,7 +74,7 @@
     },
     {
       "name": "ALEX",
-      "status": "PENDING_FIRST_VALID"
+      "status": "COMPLETE_VERIFIED"
     },
     {
       "name": "LUIS C.",
