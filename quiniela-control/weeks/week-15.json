@@ -103,9 +103,9 @@
       "matchup": "SF @ LAC",
       "time": "HORARIO OFICIAL · CDMX",
       "kickoff_iso": "2026-12-18T01:15:00.000Z",
-      "status": "SCHEDULED",
-      "winner": null,
-      "score": null,
+      "status": "FINAL",
+      "winner": "SF",
+      "score": "SF 31–21 LAC",
       "espn_event_id": "401873124"
     },
     {
@@ -260,12 +260,12 @@
     }
   ],
   "results": {
-    "final": 0,
+    "final": 1,
     "total": 16,
     "status": "LIVE",
     "in_progress": 0,
     "ties": 0,
-    "scored": 0,
+    "scored": 1,
     "pushes": 0
   },
   "weekly_standings": [],
@@ -336,6 +336,6 @@
     "original_picks_preserved": true,
     "picks_visible": false
   },
-  "last_sync": "2026-12-18T00:27:12.089168+00:00",
+  "last_sync": "2026-12-18T05:05:43.369193+00:00",
   "results_source": "ESPN_NFL_COMPLETED_EVENT_SCOREBOARD"
 }
