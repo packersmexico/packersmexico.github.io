@@ -135,7 +135,7 @@
       "kickoff_iso": "2026-12-20T18:00:00.000Z",
       "status": "IN_PROGRESS",
       "winner": null,
-      "score": "ATL 0–0 WAS",
+      "score": "ATL 14–21 WAS",
       "espn_event_id": "401873127"
     },
     {
@@ -145,7 +145,7 @@
       "kickoff_iso": "2026-12-20T18:00:00.000Z",
       "status": "IN_PROGRESS",
       "winner": null,
-      "score": "BAL 0–0 PIT",
+      "score": "BAL 10–10 PIT",
       "espn_event_id": "401873128"
     },
     {
@@ -155,7 +155,7 @@
       "kickoff_iso": "2026-12-20T18:00:00.000Z",
       "status": "IN_PROGRESS",
       "winner": null,
-      "score": "CIN 7–14 CAR",
+      "score": "CIN 13–44 CAR",
       "espn_event_id": "401873129"
     },
     {
@@ -165,7 +165,7 @@
       "kickoff_iso": "2026-12-20T18:00:00.000Z",
       "status": "IN_PROGRESS",
       "winner": null,
-      "score": "CLE 3–0 NYG",
+      "score": "CLE 10–14 NYG",
       "espn_event_id": "401873130"
     },
     {
@@ -175,7 +175,7 @@
       "kickoff_iso": "2026-12-20T18:00:00.000Z",
       "status": "IN_PROGRESS",
       "winner": null,
-      "score": "IND 0–14 TEN",
+      "score": "IND 14–20 TEN",
       "espn_event_id": "401873131"
     },
     {
@@ -185,7 +185,7 @@
       "kickoff_iso": "2026-12-20T18:00:00.000Z",
       "status": "IN_PROGRESS",
       "winner": null,
-      "score": "JAX 3–0 HOU",
+      "score": "JAX 16–10 HOU",
       "espn_event_id": "401873132"
     },
     {
@@ -195,7 +195,7 @@
       "kickoff_iso": "2026-12-20T18:00:00.000Z",
       "status": "IN_PROGRESS",
       "winner": null,
-      "score": "MIA 0–6 GB",
+      "score": "MIA 7–28 GB",
       "espn_event_id": "401873133"
     },
     {
@@ -205,7 +205,7 @@
       "kickoff_iso": "2026-12-20T18:00:00.000Z",
       "status": "IN_PROGRESS",
       "winner": null,
-      "score": "NO 3–0 TB",
+      "score": "NO 25–17 TB",
       "espn_event_id": "401873134"
     },
     {
@@ -336,6 +336,6 @@
     "original_picks_preserved": true,
     "picks_visible": false
   },
-  "last_sync": "2026-12-20T18:44:30.940080+00:00",
+  "last_sync": "2026-12-20T20:35:57.924518+00:00",
   "results_source": "ESPN_NFL_COMPLETED_EVENT_SCOREBOARD"
 }
