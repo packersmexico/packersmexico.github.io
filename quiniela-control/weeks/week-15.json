@@ -123,9 +123,9 @@
       "matchup": "CHI @ BUF",
       "time": "HORARIO OFICIAL · CDMX",
       "kickoff_iso": "2026-12-20T01:20:00.000Z",
-      "status": "SCHEDULED",
-      "winner": null,
-      "score": null,
+      "status": "FINAL",
+      "winner": "BUF",
+      "score": "BUF 34–28 CHI",
       "espn_event_id": "401873126"
     },
     {
@@ -260,12 +260,12 @@
     }
   ],
   "results": {
-    "final": 2,
+    "final": 3,
     "total": 16,
     "status": "LIVE",
     "in_progress": 0,
     "ties": 0,
-    "scored": 2,
+    "scored": 3,
     "pushes": 0
   },
   "weekly_standings": [],
@@ -336,6 +336,6 @@
     "original_picks_preserved": true,
     "picks_visible": false
   },
-  "last_sync": "2026-12-20T01:20:42.941214+00:00",
+  "last_sync": "2026-12-20T04:48:19.827823+00:00",
   "results_source": "ESPN_NFL_COMPLETED_EVENT_SCOREBOARD"
 }
