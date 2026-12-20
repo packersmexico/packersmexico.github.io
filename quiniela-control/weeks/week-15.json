@@ -115,7 +115,7 @@
       "kickoff_iso": "2026-12-19T22:00:00.000Z",
       "status": "IN_PROGRESS",
       "winner": null,
-      "score": "SEA 3–3 PHI",
+      "score": "SEA 22–17 PHI",
       "espn_event_id": "401873125"
     },
     {
@@ -336,6 +336,6 @@
     "original_picks_preserved": true,
     "picks_visible": false
   },
-  "last_sync": "2026-12-19T22:28:38.567750+00:00",
+  "last_sync": "2026-12-20T00:43:46.108733+00:00",
   "results_source": "ESPN_NFL_COMPLETED_EVENT_SCOREBOARD"
 }
