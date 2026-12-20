@@ -215,7 +215,7 @@
       "kickoff_iso": "2026-12-20T21:05:00.000Z",
       "status": "IN_PROGRESS",
       "winner": null,
-      "score": "NYJ 17–0 AZ",
+      "score": "NYJ 35–14 AZ",
       "espn_event_id": "401873135"
     },
     {
@@ -225,7 +225,7 @@
       "kickoff_iso": "2026-12-20T21:25:00.000Z",
       "status": "IN_PROGRESS",
       "winner": null,
-      "score": "DAL 13–7 LAR",
+      "score": "DAL 20–23 LAR",
       "espn_event_id": "401873136"
     },
     {
@@ -235,7 +235,7 @@
       "kickoff_iso": "2026-12-20T21:25:00.000Z",
       "status": "IN_PROGRESS",
       "winner": null,
-      "score": "DEN 17–13 LV",
+      "score": "DEN 24–27 LV",
       "espn_event_id": "401873137"
     },
     {
@@ -336,6 +336,6 @@
     "original_picks_preserved": true,
     "picks_visible": false
   },
-  "last_sync": "2026-12-20T22:42:14.002701+00:00",
+  "last_sync": "2026-12-20T23:48:41.266805+00:00",
   "results_source": "ESPN_NFL_COMPLETED_EVENT_SCOREBOARD"
 }
