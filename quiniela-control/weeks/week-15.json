@@ -213,8 +213,8 @@
       "matchup": "NYJ @ AZ",
       "time": "HORARIO OFICIAL · CDMX",
       "kickoff_iso": "2026-12-20T21:05:00.000Z",
-      "status": "IN_PROGRESS",
-      "winner": null,
+      "status": "FINAL",
+      "winner": "NYJ",
       "score": "NYJ 35–14 AZ",
       "espn_event_id": "401873135"
     },
@@ -223,9 +223,9 @@
       "matchup": "DAL @ LAR",
       "time": "HORARIO OFICIAL · CDMX",
       "kickoff_iso": "2026-12-20T21:25:00.000Z",
-      "status": "IN_PROGRESS",
-      "winner": null,
-      "score": "DAL 20–23 LAR",
+      "status": "FINAL",
+      "winner": "LAR",
+      "score": "LAR 30–23 DAL",
       "espn_event_id": "401873136"
     },
     {
@@ -233,9 +233,9 @@
       "matchup": "DEN @ LV",
       "time": "HORARIO OFICIAL · CDMX",
       "kickoff_iso": "2026-12-20T21:25:00.000Z",
-      "status": "IN_PROGRESS",
-      "winner": null,
-      "score": "DEN 24–27 LV",
+      "status": "FINAL",
+      "winner": "DEN",
+      "score": "DEN 31–30 LV",
       "espn_event_id": "401873137"
     },
     {
@@ -243,9 +243,9 @@
       "matchup": "DET @ MIN",
       "time": "HORARIO OFICIAL · CDMX",
       "kickoff_iso": "2026-12-21T01:20:00.000Z",
-      "status": "SCHEDULED",
+      "status": "IN_PROGRESS",
       "winner": null,
-      "score": null,
+      "score": "DET 10–7 MIN",
       "espn_event_id": "401873138"
     },
     {
@@ -260,12 +260,12 @@
     }
   ],
   "results": {
-    "final": 11,
+    "final": 14,
     "total": 16,
     "status": "LIVE",
-    "in_progress": 3,
+    "in_progress": 1,
     "ties": 1,
-    "scored": 10,
+    "scored": 13,
     "pushes": 1
   },
   "weekly_standings": [],
@@ -336,6 +336,6 @@
     "original_picks_preserved": true,
     "picks_visible": false
   },
-  "last_sync": "2026-12-20T23:48:41.266805+00:00",
+  "last_sync": "2026-12-21T02:31:11.285893+00:00",
   "results_source": "ESPN_NFL_COMPLETED_EVENT_SCOREBOARD"
 }
