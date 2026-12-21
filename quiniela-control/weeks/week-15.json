@@ -245,7 +245,7 @@
       "kickoff_iso": "2026-12-21T01:20:00.000Z",
       "status": "IN_PROGRESS",
       "winner": null,
-      "score": "DET 10–7 MIN",
+      "score": "DET 10–10 MIN",
       "espn_event_id": "401873138"
     },
     {
@@ -336,6 +336,6 @@
     "original_picks_preserved": true,
     "picks_visible": false
   },
-  "last_sync": "2026-12-21T02:31:11.285893+00:00",
+  "last_sync": "2026-12-21T02:43:44.092358+00:00",
   "results_source": "ESPN_NFL_COMPLETED_EVENT_SCOREBOARD"
 }
