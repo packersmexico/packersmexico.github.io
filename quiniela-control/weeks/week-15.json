@@ -243,9 +243,9 @@
       "matchup": "DET @ MIN",
       "time": "HORARIO OFICIAL · CDMX",
       "kickoff_iso": "2026-12-21T01:20:00.000Z",
-      "status": "IN_PROGRESS",
-      "winner": null,
-      "score": "DET 10–10 MIN",
+      "status": "FINAL",
+      "winner": "DET",
+      "score": "DET 27–24 MIN",
       "espn_event_id": "401873138"
     },
     {
@@ -260,12 +260,12 @@
     }
   ],
   "results": {
-    "final": 14,
+    "final": 15,
     "total": 16,
     "status": "LIVE",
-    "in_progress": 1,
+    "in_progress": 0,
     "ties": 1,
-    "scored": 13,
+    "scored": 14,
     "pushes": 1
   },
   "weekly_standings": [],
@@ -336,6 +336,6 @@
     "original_picks_preserved": true,
     "picks_visible": false
   },
-  "last_sync": "2026-12-21T02:43:44.092358+00:00",
+  "last_sync": "2026-12-21T05:17:06.274769+00:00",
   "results_source": "ESPN_NFL_COMPLETED_EVENT_SCOREBOARD"
 }
