@@ -1,10 +1,10 @@
 {
   "schema": "PMX_QUINIELA_ASSET_INDEX_V1",
   "active_week": 15,
-  "score_week": 14,
+  "score_week": 15,
   "capture_week": 15,
   "in_progress_week": null,
-  "last_completed_week": 14,
+  "last_completed_week": 15,
   "weeks": {
     "1": {
       "week": 1,
@@ -551,7 +551,7 @@
         "window": "CLOSED"
       },
       "results": {
-        "final": 15,
+        "final": 16,
         "total": 16
       },
       "assets": {
@@ -562,20 +562,20 @@
           "size": "1600x2000"
         },
         "results": {
-          "state": "WAITING_EVENT",
-          "href": null,
+          "state": "READY",
+          "href": "./w15-results-final.png",
           "expected": "results-live.png",
           "size": "1600x2000"
         },
         "weekly": {
-          "state": "WAITING_EVENT",
-          "href": null,
+          "state": "READY",
+          "href": "./w15-ranking-weekly.png",
           "expected": "ranking-weekly.png",
           "size": "1080x1350"
         },
         "season": {
-          "state": "WAITING_EVENT",
-          "href": null,
+          "state": "READY",
+          "href": "./w15-ranking-season.png",
           "expected": "ranking-season.png",
           "size": "1080x1350"
         }
