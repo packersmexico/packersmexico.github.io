@@ -43,7 +43,7 @@
       "away_name": "TEXANS",
       "home_name": "EAGLES",
       "kickoff_iso": "2026-12-25T01:15:00.000Z",
-      "schedule_precision": "TBD_FLEX_WINDOW",
+      "schedule_precision": "OFFICIAL_CONFIRMED",
       "fixed_pick": null
     },
     {
@@ -55,7 +55,7 @@
       "away_name": "PACKERS",
       "home_name": "BEARS",
       "kickoff_iso": "2026-12-25T18:00:00.000Z",
-      "schedule_precision": "TBD_FLEX_WINDOW",
+      "schedule_precision": "OFFICIAL_CONFIRMED",
       "fixed_pick": "GB"
     },
     {
@@ -67,7 +67,7 @@
       "away_name": "BILLS",
       "home_name": "BRONCOS",
       "kickoff_iso": "2026-12-25T21:30:00.000Z",
-      "schedule_precision": "TBD_FLEX_WINDOW",
+      "schedule_precision": "OFFICIAL_CONFIRMED",
       "fixed_pick": null
     },
     {
@@ -79,7 +79,7 @@
       "away_name": "RAMS",
       "home_name": "SEAHAWKS",
       "kickoff_iso": "2026-12-26T01:15:00.000Z",
-      "schedule_precision": "TBD_FLEX_WINDOW",
+      "schedule_precision": "OFFICIAL_CONFIRMED",
       "fixed_pick": null
     },
     {
@@ -90,8 +90,8 @@
       "home": "PIT",
       "away_name": "PANTHERS",
       "home_name": "STEELERS",
-      "kickoff_iso": "2026-12-27T05:00:00.000Z",
-      "schedule_precision": "TBD_FLEX_WINDOW",
+      "kickoff_iso": "2026-12-27T18:00:00.000Z",
+      "schedule_precision": "OFFICIAL_CONFIRMED",
       "fixed_pick": null
     },
     {
@@ -102,8 +102,8 @@
       "home": "IND",
       "away_name": "BENGALS",
       "home_name": "COLTS",
-      "kickoff_iso": "2026-12-27T05:00:00.000Z",
-      "schedule_precision": "TBD_FLEX_WINDOW",
+      "kickoff_iso": "2026-12-26T21:30:00.000Z",
+      "schedule_precision": "OFFICIAL_CONFIRMED",
       "fixed_pick": null
     },
     {
@@ -114,8 +114,8 @@
       "home": "ATL",
       "away_name": "BUCCANEERS",
       "home_name": "FALCONS",
-      "kickoff_iso": "2026-12-27T05:00:00.000Z",
-      "schedule_precision": "TBD_FLEX_WINDOW",
+      "kickoff_iso": "2026-12-27T18:00:00.000Z",
+      "schedule_precision": "OFFICIAL_CONFIRMED",
       "fixed_pick": null
     },
     {
@@ -126,8 +126,8 @@
       "home": "MIN",
       "away_name": "COMMANDERS",
       "home_name": "VIKINGS",
-      "kickoff_iso": "2026-12-27T05:00:00.000Z",
-      "schedule_precision": "TBD_FLEX_WINDOW",
+      "kickoff_iso": "2026-12-27T01:00:00.000Z",
+      "schedule_precision": "OFFICIAL_CONFIRMED",
       "fixed_pick": null
     },
     {
@@ -139,7 +139,7 @@
       "away_name": "CARDINALS",
       "home_name": "SAINTS",
       "kickoff_iso": "2026-12-27T18:00:00.000Z",
-      "schedule_precision": "TBD_FLEX_WINDOW",
+      "schedule_precision": "OFFICIAL_CONFIRMED",
       "fixed_pick": null
     },
     {
@@ -151,7 +151,7 @@
       "away_name": "BROWNS",
       "home_name": "RAVENS",
       "kickoff_iso": "2026-12-27T18:00:00.000Z",
-      "schedule_precision": "TBD_FLEX_WINDOW",
+      "schedule_precision": "OFFICIAL_CONFIRMED",
       "fixed_pick": null
     },
     {
@@ -163,7 +163,7 @@
       "away_name": "CHARGERS",
       "home_name": "DOLPHINS",
       "kickoff_iso": "2026-12-27T18:00:00.000Z",
-      "schedule_precision": "TBD_FLEX_WINDOW",
+      "schedule_precision": "OFFICIAL_CONFIRMED",
       "fixed_pick": null
     },
     {
@@ -175,7 +175,7 @@
       "away_name": "PATRIOTS",
       "home_name": "JETS",
       "kickoff_iso": "2026-12-27T18:00:00.000Z",
-      "schedule_precision": "TBD_FLEX_WINDOW",
+      "schedule_precision": "OFFICIAL_CONFIRMED",
       "fixed_pick": null
     },
     {
@@ -187,7 +187,7 @@
       "away_name": "TITANS",
       "home_name": "RAIDERS",
       "kickoff_iso": "2026-12-27T21:05:00.000Z",
-      "schedule_precision": "TBD_FLEX_WINDOW",
+      "schedule_precision": "OFFICIAL_CONFIRMED",
       "fixed_pick": null
     },
     {
@@ -199,7 +199,7 @@
       "away_name": "49ERS",
       "home_name": "CHIEFS",
       "kickoff_iso": "2026-12-27T21:25:00.000Z",
-      "schedule_precision": "TBD_FLEX_WINDOW",
+      "schedule_precision": "OFFICIAL_CONFIRMED",
       "fixed_pick": null
     },
     {
@@ -211,7 +211,7 @@
       "away_name": "JAGUARS",
       "home_name": "COWBOYS",
       "kickoff_iso": "2026-12-28T01:20:00.000Z",
-      "schedule_precision": "TBD_FLEX_WINDOW",
+      "schedule_precision": "OFFICIAL_CONFIRMED",
       "fixed_pick": null
     },
     {
@@ -223,7 +223,7 @@
       "away_name": "GIANTS",
       "home_name": "LIONS",
       "kickoff_iso": "2026-12-29T01:15:00.000Z",
-      "schedule_precision": "TBD_FLEX_WINDOW",
+      "schedule_precision": "OFFICIAL_CONFIRMED",
       "fixed_pick": null
     }
   ],
@@ -250,5 +250,34 @@
     "labels_source": "EXISTING_GAME_ID_TO_STAGED_NFL_MATCHUP_EXACT",
     "field_ids_verified": false,
     "note": "No forms or fields created. Retain FLEX_HOLD until confirmed official schedule and authenticated question ID/type validation."
-  }
+  },
+  "flex_schedule_verified": true,
+  "flex_schedule_evidence": {
+    "nfl": "https://media.nfl.com/news-and-releases/nfl-finalizes-network-assignments-for-week-16",
+    "espn": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?seasontype=2&week=16&dates=2026",
+    "matchups_verified": 16,
+    "changed_kickoffs": [
+      {
+        "game": "CAR @ PIT",
+        "from": "2026-12-27T05:00:00.000Z",
+        "to": "2026-12-27T18:00:00.000Z"
+      },
+      {
+        "game": "CIN @ IND",
+        "from": "2026-12-27T05:00:00.000Z",
+        "to": "2026-12-26T21:30:00.000Z"
+      },
+      {
+        "game": "TB @ ATL",
+        "from": "2026-12-27T05:00:00.000Z",
+        "to": "2026-12-27T18:00:00.000Z"
+      },
+      {
+        "game": "WAS @ MIN",
+        "from": "2026-12-27T05:00:00.000Z",
+        "to": "2026-12-27T01:00:00.000Z"
+      }
+    ]
+  },
+  "flex_schedule_verified_on": "2026-12-21"
 }
