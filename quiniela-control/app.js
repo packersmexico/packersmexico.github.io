@@ -198,10 +198,24 @@ async function load(manual=false){
    // Resolve live capture from the active weekly config. Do not pin it to W6:
    // after W6 is FINAL, W7's independent form must drive the live roster.
    let futureCapture=null;
+   let stagedNext=null;
    const configResp=await fetch('./capture-config.json?t='+stamp,{cache:'no-store'});
    if(configResp.ok){
      const activeConfig=await configResp.json();
      const captureWeek=Number(activeConfig.week_number);
+     // A final week remains the verified source until the canonical controller
+     // releases the next capture. Surface the prepared week without inventing an OPEN state.
+     if(activeConfig.status==='CLOSED' && closed?.scoring?.status==='COMPLETE' &&
+        Number(closed.week_number)===captureWeek && captureWeek>=1 && captureWeek<18){
+       try{
+         const planned=await fetch('./season-plan/week-'+String(captureWeek+1).padStart(2,'0')+'.json?t='+stamp,{cache:'no-store'});
+         if(planned.ok){
+           const next=await planned.json();
+           if(Number(next.week)===captureWeek+1 && String(next.status).startsWith('STAGED') &&
+              next.public_form_status==='DISABLED_VERIFIED') stagedNext=next;
+         }
+       }catch(err){console.warn('NEXT_CAPTURE_PLAN_UNAVAILABLE',String(err));}
+     }
      if(Number.isInteger(captureWeek) && captureWeek>Number(data.week_number) && captureWeek<=18){
        const filename='./weeks/week-'+String(captureWeek).padStart(2,'0')+'.json?t='+stamp;
        const snapshotResp=await fetch(filename,{cache:'no-store'});
@@ -218,6 +232,26 @@ async function load(manual=false){
    const previousSync=lastSeenSync;
    render(data); if(closed)renderPrevious(closed);
    if(futureCapture)renderFutureCapture(futureCapture);
+   const holdNotice=$('next-capture-hold');
+   if(holdNotice)holdNotice.remove();
+   const stableLink=$('stable-capture');
+   if(stableLink){stableLink.hidden=false;stableLink.style.removeProperty('display');}
+   if(stagedNext && !futureCapture){
+     const notice=document.createElement('p');
+     notice.id='next-capture-hold';
+     notice.className='production-rule';
+     notice.setAttribute('role','status');
+     const first=Date.parse(stagedNext.first_kickoff_utc);
+     const cutoff=Number.isFinite(first)&&stagedNext.flex_schedule_verified
+       ? ' · CIERRE PREVISTO '+fmtSync(new Date(Math.floor((first-3*3600000)/3600000)*3600000).toISOString())
+       : '';
+     notice.textContent='WEEK '+stagedNext.week+' · PENDIENTE DE APERTURA · FORMULARIO DESHABILITADO'+cutoff;
+     $('title')?.after(notice);
+     setText('week-label','WEEK '+closed.week_number+' · ÚLTIMO CIERRE VERIFICADO');
+     if(stableLink){stableLink.hidden=true;stableLink.style.display='none';}
+     setText('w6-confirmed','WEEK '+closed.week_number+' FINALIZADA · WEEK '+stagedNext.week+' PREPARADA, AÚN NO ABIERTA');
+     renderRosterSummary(closed.participants||[]);
+   }
    // Show current public NFL scores after capture closes, without advancing
    // the independently verified rankings or exposing any picks.
    const scoreView=futureCapture?.capture?.window==='CLOSED'&&futureCapture.games?.length?futureCapture:data;
@@ -239,6 +273,8 @@ async function load(manual=false){
            ? 'CONSULTA RECIENTE EN PROCESO · REVISA DE NUEVO EN 20 SEGUNDOS · '
            : 'NO SE PUDO CONSULTAR JOTFORM ('+String(reconciliation?.error||'SIN_RESPUESTA')+') · ';
        msg.textContent=manualInfo+futureCapture.week+' · '+verified+' · '+liveText+pushText;
+     }else if(stagedNext){
+       msg.textContent='APERTURA PENDIENTE DE VALIDACIÓN DEL CONTROLADOR · NO ENVIAR FORMULARIO TODAVÍA · CORTE '+fmtSync(data.last_sync);
      }else if(manual){
        msg.textContent=(previousSync&&previousSync===lastSeenSync)
          ? 'PANEL RECARGADO · SIN CAMBIOS NUEVOS · ÚLTIMO SYNC '+fmtSync(data.last_sync)
