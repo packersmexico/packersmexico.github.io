@@ -253,9 +253,9 @@
       "matchup": "NE @ KC",
       "time": "HORARIO OFICIAL · CDMX",
       "kickoff_iso": "2026-12-22T01:15:00.000Z",
-      "status": "SCHEDULED",
+      "status": "IN_PROGRESS",
       "winner": null,
-      "score": null,
+      "score": "NE 7–7 KC",
       "espn_event_id": "401873139"
     }
   ],
@@ -263,7 +263,7 @@
     "final": 15,
     "total": 16,
     "status": "LIVE",
-    "in_progress": 0,
+    "in_progress": 1,
     "ties": 1,
     "scored": 14,
     "pushes": 1
@@ -336,6 +336,6 @@
     "original_picks_preserved": true,
     "picks_visible": false
   },
-  "last_sync": "2026-12-21T05:17:06.274769+00:00",
+  "last_sync": "2026-12-22T01:45:55.291339+00:00",
   "results_source": "ESPN_NFL_COMPLETED_EVENT_SCOREBOARD"
 }
