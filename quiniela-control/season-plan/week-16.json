@@ -6,7 +6,7 @@
   "source_comparison": "ESPN_PUBLIC_SCHEDULE_MATCHUPS_WITH_NFL_OFFICIAL_BYE_AND_TEAM_COVERAGE",
   "espn_url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=16&limit=100",
   "generated_at": "2026-11-05T03:52:42.541Z",
-  "status": "STAGED_FORM_ENABLED_NATIVE_WINDOW_PENDING_CANONICAL_QA",
+  "status": "ACTIVATED_FORM_ENABLED",
   "public_form_status": "ENABLED_VERIFIED",
   "roster": [
     "EL DOC",
@@ -292,5 +292,6 @@
     "trust_boundary": "Provider acceptance is separate from canonical FIRST_VALID/Redis; no raw picks published",
     "auto_publish_social": false
   },
-  "form_status": "ENABLED"
+  "form_status": "ENABLED",
+  "opened_at": "2026-12-22T16:58:32.732Z"
 }
