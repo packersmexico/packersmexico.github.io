@@ -212,7 +212,7 @@ async function load(manual=false){
          if(planned.ok){
            const next=await planned.json();
            if(Number(next.week)===captureWeek+1 && String(next.status).startsWith('STAGED') &&
-              next.public_form_status==='DISABLED_VERIFIED') stagedNext=next;
+              ['DISABLED_VERIFIED','ENABLED_VERIFIED'].includes(next.public_form_status)) stagedNext=next;
          }
        }catch(err){console.warn('NEXT_CAPTURE_PLAN_UNAVAILABLE',String(err));}
      }
@@ -235,7 +235,7 @@ async function load(manual=false){
    const holdNotice=$('next-capture-hold');
    if(holdNotice)holdNotice.remove();
    const stableLink=$('stable-capture');
-   if(stableLink){stableLink.hidden=false;stableLink.style.removeProperty('display');}
+   if(stableLink){stableLink.hidden=false;stableLink.style.removeProperty('display');stableLink.textContent='FORMULARIO →';}
    if(stagedNext && !futureCapture){
      const notice=document.createElement('p');
      notice.id='next-capture-hold';
@@ -245,11 +245,18 @@ async function load(manual=false){
      const cutoff=Number.isFinite(first)&&stagedNext.flex_schedule_verified
        ? ' · CIERRE PREVISTO '+fmtSync(new Date(Math.floor((first-3*3600000)/3600000)*3600000).toISOString())
        : '';
-     notice.textContent='WEEK '+stagedNext.week+' · PENDIENTE DE APERTURA · FORMULARIO DESHABILITADO'+cutoff;
+     const native=stagedNext.provider_schedule||{};
+     const enabled=stagedNext.public_form_status==='ENABLED_VERIFIED' && native.approved===true &&
+       native.method==='JOTFORM_NATIVE_SINGLE_WINDOW' && String(native.form_id)===String(stagedNext.form_id) &&
+       Date.parse(native.start_at_utc)<=stamp && stamp<Date.parse(native.end_at_utc) && /^\d{10,25}$/.test(String(stagedNext.form_id));
+     notice.textContent='WEEK '+stagedNext.week+(enabled?' · FORMULARIO ABIERTO EN JOTFORM · CONCILIACIÓN PENDIENTE':' · FORMULARIO NO DISPONIBLE')+cutoff;
      $('title')?.after(notice);
      setText('week-label','WEEK '+closed.week_number+' · ÚLTIMO CIERRE VERIFICADO');
-     if(stableLink){stableLink.hidden=true;stableLink.style.display='none';}
-     setText('w6-confirmed','WEEK '+closed.week_number+' FINALIZADA · WEEK '+stagedNext.week+' PREPARADA, AÚN NO ABIERTA');
+     if(stableLink){
+       if(enabled){stableLink.href='https://form.jotform.com/'+stagedNext.form_id;stableLink.textContent='ABRIR W'+stagedNext.week+' EN JOTFORM →';}
+       else {stableLink.hidden=true;stableLink.style.display='none';}
+     }
+     setText('w6-confirmed','WEEK '+closed.week_number+' FINALIZADA · WEEK '+stagedNext.week+(enabled?' ABIERTA EN JOTFORM; CONTEO AÚN NO CONCILIADO':' PENDIENTE DE APERTURA'));
      renderRosterSummary(closed.participants||[]);
    }
    // Show current public NFL scores after capture closes, without advancing
@@ -274,7 +281,7 @@ async function load(manual=false){
            : 'NO SE PUDO CONSULTAR JOTFORM ('+String(reconciliation?.error||'SIN_RESPUESTA')+') · ';
        msg.textContent=manualInfo+futureCapture.week+' · '+verified+' · '+liveText+pushText;
      }else if(stagedNext){
-       msg.textContent='APERTURA PENDIENTE DE VALIDACIÓN DEL CONTROLADOR · NO ENVIAR FORMULARIO TODAVÍA · CORTE '+fmtSync(data.last_sync);
+       msg.textContent='CONTROLADOR PENDIENTE DE VALIDACIÓN · EL CONTEO MOSTRADO PERTENECE A WEEK '+closed.week_number+' · CORTE '+fmtSync(data.last_sync);
      }else if(manual){
        msg.textContent=(previousSync&&previousSync===lastSeenSync)
          ? 'PANEL RECARGADO · SIN CAMBIOS NUEVOS · ÚLTIMO SYNC '+fmtSync(data.last_sync)
