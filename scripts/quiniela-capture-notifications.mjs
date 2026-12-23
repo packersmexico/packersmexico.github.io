@@ -28,6 +28,13 @@ function deadlineReminderDue(now,deadline,week=11){
   const n=mexicoParts(new Date(now)),d=mexicoParts(new Date(deadline));
   return n.date===d.date && (week>=14 ? n.hour>=8 : n.hour===10) && Date.parse(now)<Date.parse(deadline);
 }
+// One-off Dirección request: Wednesday 23 Dec, 08:00 CDMX. Existing cron
+// provides the exact 14:00 UTC trigger and retries on scheduler delay.
+function w16RodrigoReminderDue(now,deadline,week,form,pending){
+  const n=mexicoParts(new Date(now));
+  return week===16 && String(form)==='263084044117047' &&
+    n.date==='2026-12-23' && n.hour>=8 && pending>0 && Date.parse(now)<Date.parse(deadline);
+}
 function validateLive(config,contract,live){
   const week=Number(config.week_number),games=contract.games.length;
   assert(week===Number(contract.week_number)&&String(config.form_id)===String(contract.form_id),'CONTRACT_CONFIG_MISMATCH');
@@ -83,6 +90,12 @@ async function main(){
     assert(deadlineReminderDue('2026-12-23T14:00:00Z','2026-12-23T22:00:00Z',16),'SPECIAL_WED_8');
     assert(deadlineReminderDue('2026-12-10T15:15:00Z','2026-12-10T22:00:00Z',14),'W14_DELAYED_CRON');
     assert(!deadlineReminderDue('2026-12-10T22:00:00Z','2026-12-10T22:00:00Z',14),'W14_CUTOFF');
+    const w16Due=(now,pending=1)=>w16RodrigoReminderDue(now,'2026-12-24T22:00:00Z',16,'263084044117047',pending);
+    assert(!w16Due('2026-12-23T13:59:00Z'),'W16_RODRIGO_BEFORE_8');
+    assert(w16Due('2026-12-23T14:00:00Z'),'W16_RODRIGO_8');
+    assert(w16Due('2026-12-23T14:13:00Z'),'W16_RODRIGO_CRON_RETRY');
+    assert(!w16Due('2026-12-23T14:00:00Z',0),'W16_RODRIGO_FULL_ROSTER');
+    assert(!w16Due('2026-12-24T14:00:00Z'),'W16_RODRIGO_NO_NEXT_DAY_DUPLICATE');
     const roster=['EL DOC','ARI','LALO','ALEX','LUIS C.','DR PALMA','JENNI','RODRI','IBRACHO'];
     const config={week_number:11,form_id:'263078694568071',status:'OPEN',window:'OPEN',deadline:'2026-11-19T22:00:00.000Z',total:9};
     const contract={...config,roster,games:Array.from({length:13},(_,i)=>({id:'G'+String(i+1).padStart(2,'0')}))};
@@ -140,6 +153,21 @@ async function main(){
     const deliveries=(result.data?.deliveries||[]).map(x=>({operator:x.operator,status:x.status,sentAt:x.sentAt}));
     assert(deliveries.every(x=>x.operator==='RODRIGO'),'TARGETED_INVITATION_WRONG_RECIPIENT');
     console.log('PMX_W14_RODRIGO_INVITATION_RECEIPT',JSON.stringify({eventKey,http:result.status,deliveries}));
+  }
+  // Explicit user request for Rodrigo only; no second scheduler or public picks.
+  // The existing targeted notification route deduplicates by operator + event.
+  if(w16RodrigoReminderDue(now.toISOString(),config.deadline,d.week,config.form_id,d.pending.length)&&rodrigoReady){
+    const eventKey='DEVICE_TEST_W16_RODRIGO_SEND_REMINDER_20261223_0800';
+    const result=await fetchJson(API+'notify',{
+      method:'POST',headers:{Authorization:'Bearer '+secret,'Content-Type':'application/json'},
+      body:JSON.stringify({eventKey,testOperator:'RODRIGO',
+        title:'PACKERS MÉXICO · RECORDATORIO QUINIELA W16',
+        body:'Rodrigo, por favor envía hoy al grupo el recordatorio de la quiniela navideña. Cierre mañana jueves 24 de diciembre a las 16:00 CDMX. ¡Gracias!',
+        url:CAPTURE,tag:'pmx-w16-rodrigo-reminder-20261223'})
+    });
+    const deliveries=(result.data?.deliveries||[]).map(x=>({operator:x.operator,status:x.status,sentAt:x.sentAt}));
+    assert(deliveries.every(x=>x.operator==='RODRIGO'),'W16_RODRIGO_REMINDER_WRONG_RECIPIENT');
+    console.log('PMX_W16_RODRIGO_REMINDER_RECEIPT',JSON.stringify({eventKey,http:result.status,deliveries}));
   }
   let accepted=0,partial=0;
   // Opening is eligible only after the public stable link has the SAME active
