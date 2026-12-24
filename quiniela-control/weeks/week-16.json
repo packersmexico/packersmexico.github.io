@@ -262,7 +262,7 @@
   "results": {
     "final": 0,
     "total": 16,
-    "status": "SCHEDULED",
+    "status": "LIVE",
     "in_progress": 0,
     "ties": 0,
     "scored": 0,
@@ -335,5 +335,7 @@
     "status": "NOT_STARTED",
     "original_picks_preserved": true,
     "picks_visible": false
-  }
+  },
+  "last_sync": "2026-12-24T21:55:47.478568+00:00",
+  "results_source": "ESPN_NFL_COMPLETED_EVENT_SCOREBOARD"
 }
