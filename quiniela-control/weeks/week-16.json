@@ -113,9 +113,9 @@
       "matchup": "GB @ CHI",
       "time": "HORARIO OFICIAL · CDMX",
       "kickoff_iso": "2026-12-25T18:00:00.000Z",
-      "status": "SCHEDULED",
+      "status": "IN_PROGRESS",
       "winner": null,
-      "score": null,
+      "score": "GB 13–21 CHI",
       "espn_event_id": "401873141"
     },
     {
@@ -263,7 +263,7 @@
     "final": 1,
     "total": 16,
     "status": "LIVE",
-    "in_progress": 0,
+    "in_progress": 1,
     "ties": 0,
     "scored": 1,
     "pushes": 0
@@ -336,6 +336,6 @@
     "original_picks_preserved": true,
     "picks_visible": false
   },
-  "last_sync": "2026-12-25T05:46:38.531728+00:00",
+  "last_sync": "2026-12-25T20:47:21.058409+00:00",
   "results_source": "ESPN_NFL_COMPLETED_EVENT_SCOREBOARD"
 }
