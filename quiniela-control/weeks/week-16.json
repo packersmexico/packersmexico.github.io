@@ -103,9 +103,9 @@
       "matchup": "HOU @ PHI",
       "time": "HORARIO OFICIAL · CDMX",
       "kickoff_iso": "2026-12-25T01:15:00.000Z",
-      "status": "SCHEDULED",
+      "status": "IN_PROGRESS",
       "winner": null,
-      "score": null,
+      "score": "HOU 7–7 PHI",
       "espn_event_id": "401873140"
     },
     {
@@ -263,7 +263,7 @@
     "final": 0,
     "total": 16,
     "status": "LIVE",
-    "in_progress": 0,
+    "in_progress": 1,
     "ties": 0,
     "scored": 0,
     "pushes": 0
@@ -336,6 +336,6 @@
     "original_picks_preserved": true,
     "picks_visible": false
   },
-  "last_sync": "2026-12-24T21:55:47.478568+00:00",
+  "last_sync": "2026-12-25T02:22:26.704059+00:00",
   "results_source": "ESPN_NFL_COMPLETED_EVENT_SCOREBOARD"
 }
