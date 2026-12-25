@@ -113,9 +113,9 @@
       "matchup": "GB @ CHI",
       "time": "HORARIO OFICIAL · CDMX",
       "kickoff_iso": "2026-12-25T18:00:00.000Z",
-      "status": "IN_PROGRESS",
-      "winner": null,
-      "score": "GB 13–21 CHI",
+      "status": "FINAL",
+      "winner": "CHI",
+      "score": "CHI 21–19 GB",
       "espn_event_id": "401873141"
     },
     {
@@ -123,9 +123,9 @@
       "matchup": "BUF @ DEN",
       "time": "HORARIO OFICIAL · CDMX",
       "kickoff_iso": "2026-12-25T21:30:00.000Z",
-      "status": "SCHEDULED",
+      "status": "IN_PROGRESS",
       "winner": null,
-      "score": null,
+      "score": "BUF 0–3 DEN",
       "espn_event_id": "401873142"
     },
     {
@@ -260,12 +260,12 @@
     }
   ],
   "results": {
-    "final": 1,
+    "final": 2,
     "total": 16,
     "status": "LIVE",
     "in_progress": 1,
     "ties": 0,
-    "scored": 1,
+    "scored": 2,
     "pushes": 0
   },
   "weekly_standings": [],
@@ -336,6 +336,6 @@
     "original_picks_preserved": true,
     "picks_visible": false
   },
-  "last_sync": "2026-12-25T20:47:21.058409+00:00",
+  "last_sync": "2026-12-25T21:54:41.437338+00:00",
   "results_source": "ESPN_NFL_COMPLETED_EVENT_SCOREBOARD"
 }
