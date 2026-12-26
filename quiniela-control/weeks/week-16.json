@@ -135,7 +135,7 @@
       "kickoff_iso": "2026-12-26T01:15:00.000Z",
       "status": "IN_PROGRESS",
       "winner": null,
-      "score": "LAR 7–0 SEA",
+      "score": "LAR 7–3 SEA",
       "espn_event_id": "401873143"
     },
     {
@@ -336,6 +336,6 @@
     "original_picks_preserved": true,
     "picks_visible": false
   },
-  "last_sync": "2026-12-26T01:32:52.729635+00:00",
+  "last_sync": "2026-12-26T02:11:02.786941+00:00",
   "results_source": "ESPN_NFL_COMPLETED_EVENT_SCOREBOARD"
 }
