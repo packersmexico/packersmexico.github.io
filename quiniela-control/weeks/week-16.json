@@ -133,9 +133,9 @@
       "matchup": "LAR @ SEA",
       "time": "HORARIO OFICIAL · CDMX",
       "kickoff_iso": "2026-12-26T01:15:00.000Z",
-      "status": "IN_PROGRESS",
-      "winner": null,
-      "score": "LAR 7–3 SEA",
+      "status": "FINAL",
+      "winner": "SEA",
+      "score": "SEA 20–13 LAR",
       "espn_event_id": "401873143"
     },
     {
@@ -260,12 +260,12 @@
     }
   ],
   "results": {
-    "final": 3,
+    "final": 4,
     "total": 16,
     "status": "LIVE",
-    "in_progress": 1,
+    "in_progress": 0,
     "ties": 0,
-    "scored": 3,
+    "scored": 4,
     "pushes": 0
   },
   "weekly_standings": [],
@@ -336,6 +336,6 @@
     "original_picks_preserved": true,
     "picks_visible": false
   },
-  "last_sync": "2026-12-26T02:11:02.786941+00:00",
+  "last_sync": "2026-12-26T05:39:17.338960+00:00",
   "results_source": "ESPN_NFL_COMPLETED_EVENT_SCOREBOARD"
 }
