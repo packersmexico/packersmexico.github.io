@@ -155,7 +155,7 @@
       "kickoff_iso": "2026-12-26T21:30:00.000Z",
       "status": "IN_PROGRESS",
       "winner": null,
-      "score": "CIN 20–16 IND",
+      "score": "CIN 34–16 IND",
       "espn_event_id": "401873145"
     },
     {
@@ -336,6 +336,6 @@
     "original_picks_preserved": true,
     "picks_visible": false
   },
-  "last_sync": "2026-12-26T22:58:31.590881+00:00",
+  "last_sync": "2026-12-26T23:55:49.883702+00:00",
   "results_source": "ESPN_NFL_COMPLETED_EVENT_SCOREBOARD"
 }
