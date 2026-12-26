@@ -123,9 +123,9 @@
       "matchup": "BUF @ DEN",
       "time": "HORARIO OFICIAL · CDMX",
       "kickoff_iso": "2026-12-25T21:30:00.000Z",
-      "status": "IN_PROGRESS",
-      "winner": null,
-      "score": "BUF 0–3 DEN",
+      "status": "FINAL",
+      "winner": "BUF",
+      "score": "BUF 24–20 DEN",
       "espn_event_id": "401873142"
     },
     {
@@ -133,9 +133,9 @@
       "matchup": "LAR @ SEA",
       "time": "HORARIO OFICIAL · CDMX",
       "kickoff_iso": "2026-12-26T01:15:00.000Z",
-      "status": "SCHEDULED",
+      "status": "IN_PROGRESS",
       "winner": null,
-      "score": null,
+      "score": "LAR 7–0 SEA",
       "espn_event_id": "401873143"
     },
     {
@@ -260,12 +260,12 @@
     }
   ],
   "results": {
-    "final": 2,
+    "final": 3,
     "total": 16,
     "status": "LIVE",
     "in_progress": 1,
     "ties": 0,
-    "scored": 2,
+    "scored": 3,
     "pushes": 0
   },
   "weekly_standings": [],
@@ -336,6 +336,6 @@
     "original_picks_preserved": true,
     "picks_visible": false
   },
-  "last_sync": "2026-12-25T21:54:41.437338+00:00",
+  "last_sync": "2026-12-26T01:32:52.729635+00:00",
   "results_source": "ESPN_NFL_COMPLETED_EVENT_SCOREBOARD"
 }
