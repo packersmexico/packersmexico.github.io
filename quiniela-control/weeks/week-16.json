@@ -173,9 +173,9 @@
       "matchup": "WAS @ MIN",
       "time": "HORARIO OFICIAL · CDMX",
       "kickoff_iso": "2026-12-27T01:00:00.000Z",
-      "status": "IN_PROGRESS",
-      "winner": null,
-      "score": "WAS 3–10 MIN",
+      "status": "FINAL",
+      "winner": "WAS",
+      "score": "WAS 17–10 MIN",
       "espn_event_id": "401873147"
     },
     {
@@ -260,12 +260,12 @@
     }
   ],
   "results": {
-    "final": 5,
+    "final": 6,
     "total": 16,
     "status": "LIVE",
-    "in_progress": 1,
+    "in_progress": 0,
     "ties": 0,
-    "scored": 5,
+    "scored": 6,
     "pushes": 0
   },
   "weekly_standings": [],
@@ -336,6 +336,6 @@
     "original_picks_preserved": true,
     "picks_visible": false
   },
-  "last_sync": "2026-12-27T02:25:53.521133+00:00",
+  "last_sync": "2026-12-27T05:31:56.443955+00:00",
   "results_source": "ESPN_NFL_COMPLETED_EVENT_SCOREBOARD"
 }
