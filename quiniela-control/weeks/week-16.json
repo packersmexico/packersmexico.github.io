@@ -225,7 +225,7 @@
       "kickoff_iso": "2026-12-27T21:05:00.000Z",
       "status": "IN_PROGRESS",
       "winner": null,
-      "score": "TEN 0–10 LV",
+      "score": "TEN 0–16 LV",
       "espn_event_id": "401873152"
     },
     {
@@ -235,7 +235,7 @@
       "kickoff_iso": "2026-12-27T21:25:00.000Z",
       "status": "IN_PROGRESS",
       "winner": null,
-      "score": "SF 3–0 KC",
+      "score": "SF 6–13 KC",
       "espn_event_id": "401873153"
     },
     {
@@ -336,6 +336,6 @@
     "original_picks_preserved": true,
     "picks_visible": false
   },
-  "last_sync": "2026-12-27T22:03:20.339812+00:00",
+  "last_sync": "2026-12-27T23:10:05.517880+00:00",
   "results_source": "ESPN_NFL_COMPLETED_EVENT_SCOREBOARD"
 }
