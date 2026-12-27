@@ -153,9 +153,9 @@
       "matchup": "CIN @ IND",
       "time": "HORARIO OFICIAL · CDMX",
       "kickoff_iso": "2026-12-26T21:30:00.000Z",
-      "status": "IN_PROGRESS",
-      "winner": null,
-      "score": "CIN 34–16 IND",
+      "status": "FINAL",
+      "winner": "CIN",
+      "score": "CIN 41–23 IND",
       "espn_event_id": "401873145"
     },
     {
@@ -173,9 +173,9 @@
       "matchup": "WAS @ MIN",
       "time": "HORARIO OFICIAL · CDMX",
       "kickoff_iso": "2026-12-27T01:00:00.000Z",
-      "status": "SCHEDULED",
+      "status": "IN_PROGRESS",
       "winner": null,
-      "score": null,
+      "score": "WAS 3–10 MIN",
       "espn_event_id": "401873147"
     },
     {
@@ -260,12 +260,12 @@
     }
   ],
   "results": {
-    "final": 4,
+    "final": 5,
     "total": 16,
     "status": "LIVE",
     "in_progress": 1,
     "ties": 0,
-    "scored": 4,
+    "scored": 5,
     "pushes": 0
   },
   "weekly_standings": [],
@@ -336,6 +336,6 @@
     "original_picks_preserved": true,
     "picks_visible": false
   },
-  "last_sync": "2026-12-26T23:55:49.883702+00:00",
+  "last_sync": "2026-12-27T02:25:53.521133+00:00",
   "results_source": "ESPN_NFL_COMPLETED_EVENT_SCOREBOARD"
 }
