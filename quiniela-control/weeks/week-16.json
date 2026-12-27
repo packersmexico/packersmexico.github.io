@@ -143,9 +143,9 @@
       "matchup": "CAR @ PIT",
       "time": "HORARIO OFICIAL · CDMX",
       "kickoff_iso": "2026-12-27T18:00:00.000Z",
-      "status": "IN_PROGRESS",
-      "winner": null,
-      "score": "CAR 7–0 PIT",
+      "status": "FINAL",
+      "winner": "CAR",
+      "score": "CAR 16–6 PIT",
       "espn_event_id": "401873144"
     },
     {
@@ -163,9 +163,9 @@
       "matchup": "TB @ ATL",
       "time": "HORARIO OFICIAL · CDMX",
       "kickoff_iso": "2026-12-27T18:00:00.000Z",
-      "status": "IN_PROGRESS",
-      "winner": null,
-      "score": "TB 13–3 ATL",
+      "status": "FINAL",
+      "winner": "TB",
+      "score": "TB 26–9 ATL",
       "espn_event_id": "401873146"
     },
     {
@@ -183,9 +183,9 @@
       "matchup": "AZ @ NO",
       "time": "HORARIO OFICIAL · CDMX",
       "kickoff_iso": "2026-12-27T18:00:00.000Z",
-      "status": "IN_PROGRESS",
-      "winner": null,
-      "score": "AZ 6–14 NO",
+      "status": "FINAL",
+      "winner": "NO",
+      "score": "NO 41–16 AZ",
       "espn_event_id": "401873148"
     },
     {
@@ -193,9 +193,9 @@
       "matchup": "CLE @ BAL",
       "time": "HORARIO OFICIAL · CDMX",
       "kickoff_iso": "2026-12-27T18:00:00.000Z",
-      "status": "IN_PROGRESS",
-      "winner": null,
-      "score": "CLE 6–10 BAL",
+      "status": "FINAL",
+      "winner": "BAL",
+      "score": "BAL 23–20 CLE",
       "espn_event_id": "401873149"
     },
     {
@@ -203,9 +203,9 @@
       "matchup": "LAC @ MIA",
       "time": "HORARIO OFICIAL · CDMX",
       "kickoff_iso": "2026-12-27T18:00:00.000Z",
-      "status": "IN_PROGRESS",
-      "winner": null,
-      "score": "LAC 6–7 MIA",
+      "status": "FINAL",
+      "winner": "LAC",
+      "score": "LAC 22–20 MIA",
       "espn_event_id": "401873150"
     },
     {
@@ -213,9 +213,9 @@
       "matchup": "NE @ NYJ",
       "time": "HORARIO OFICIAL · CDMX",
       "kickoff_iso": "2026-12-27T18:00:00.000Z",
-      "status": "IN_PROGRESS",
-      "winner": null,
-      "score": "NE 0–7 NYJ",
+      "status": "FINAL",
+      "winner": "NYJ",
+      "score": "NYJ 34–0 NE",
       "espn_event_id": "401873151"
     },
     {
@@ -223,9 +223,9 @@
       "matchup": "TEN @ LV",
       "time": "HORARIO OFICIAL · CDMX",
       "kickoff_iso": "2026-12-27T21:05:00.000Z",
-      "status": "SCHEDULED",
+      "status": "IN_PROGRESS",
       "winner": null,
-      "score": null,
+      "score": "TEN 0–10 LV",
       "espn_event_id": "401873152"
     },
     {
@@ -233,9 +233,9 @@
       "matchup": "SF @ KC",
       "time": "HORARIO OFICIAL · CDMX",
       "kickoff_iso": "2026-12-27T21:25:00.000Z",
-      "status": "SCHEDULED",
+      "status": "IN_PROGRESS",
       "winner": null,
-      "score": null,
+      "score": "SF 3–0 KC",
       "espn_event_id": "401873153"
     },
     {
@@ -260,12 +260,12 @@
     }
   ],
   "results": {
-    "final": 6,
+    "final": 12,
     "total": 16,
     "status": "LIVE",
-    "in_progress": 6,
+    "in_progress": 2,
     "ties": 0,
-    "scored": 6,
+    "scored": 12,
     "pushes": 0
   },
   "weekly_standings": [],
@@ -336,6 +336,6 @@
     "original_picks_preserved": true,
     "picks_visible": false
   },
-  "last_sync": "2026-12-27T19:02:25.187059+00:00",
+  "last_sync": "2026-12-27T22:03:20.339812+00:00",
   "results_source": "ESPN_NFL_COMPLETED_EVENT_SCOREBOARD"
 }
