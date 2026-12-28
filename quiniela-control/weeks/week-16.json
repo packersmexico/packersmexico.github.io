@@ -243,9 +243,9 @@
       "matchup": "JAX @ DAL",
       "time": "HORARIO OFICIAL · CDMX",
       "kickoff_iso": "2026-12-28T01:20:00.000Z",
-      "status": "IN_PROGRESS",
-      "winner": null,
-      "score": "JAX 20–17 DAL",
+      "status": "FINAL",
+      "winner": "JAX",
+      "score": "JAX 30–24 DAL",
       "espn_event_id": "401873154"
     },
     {
@@ -260,12 +260,12 @@
     }
   ],
   "results": {
-    "final": 14,
+    "final": 15,
     "total": 16,
     "status": "LIVE",
-    "in_progress": 1,
+    "in_progress": 0,
     "ties": 0,
-    "scored": 14,
+    "scored": 15,
     "pushes": 0
   },
   "weekly_standings": [],
@@ -336,6 +336,6 @@
     "original_picks_preserved": true,
     "picks_visible": false
   },
-  "last_sync": "2026-12-28T03:09:33.283300+00:00",
+  "last_sync": "2026-12-28T05:58:49.943028+00:00",
   "results_source": "ESPN_NFL_COMPLETED_EVENT_SCOREBOARD"
 }
