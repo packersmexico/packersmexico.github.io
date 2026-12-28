@@ -223,9 +223,9 @@
       "matchup": "TEN @ LV",
       "time": "HORARIO OFICIAL · CDMX",
       "kickoff_iso": "2026-12-27T21:05:00.000Z",
-      "status": "IN_PROGRESS",
-      "winner": null,
-      "score": "TEN 0–16 LV",
+      "status": "FINAL",
+      "winner": "LV",
+      "score": "LV 16–10 TEN",
       "espn_event_id": "401873152"
     },
     {
@@ -233,9 +233,9 @@
       "matchup": "SF @ KC",
       "time": "HORARIO OFICIAL · CDMX",
       "kickoff_iso": "2026-12-27T21:25:00.000Z",
-      "status": "IN_PROGRESS",
-      "winner": null,
-      "score": "SF 6–13 KC",
+      "status": "FINAL",
+      "winner": "KC",
+      "score": "KC 20–9 SF",
       "espn_event_id": "401873153"
     },
     {
@@ -243,9 +243,9 @@
       "matchup": "JAX @ DAL",
       "time": "HORARIO OFICIAL · CDMX",
       "kickoff_iso": "2026-12-28T01:20:00.000Z",
-      "status": "SCHEDULED",
+      "status": "IN_PROGRESS",
       "winner": null,
-      "score": null,
+      "score": "JAX 14–0 DAL",
       "espn_event_id": "401873154"
     },
     {
@@ -260,12 +260,12 @@
     }
   ],
   "results": {
-    "final": 12,
+    "final": 14,
     "total": 16,
     "status": "LIVE",
-    "in_progress": 2,
+    "in_progress": 1,
     "ties": 0,
-    "scored": 12,
+    "scored": 14,
     "pushes": 0
   },
   "weekly_standings": [],
@@ -336,6 +336,6 @@
     "original_picks_preserved": true,
     "picks_visible": false
   },
-  "last_sync": "2026-12-27T23:10:05.517880+00:00",
+  "last_sync": "2026-12-28T02:01:33.964138+00:00",
   "results_source": "ESPN_NFL_COMPLETED_EVENT_SCOREBOARD"
 }
