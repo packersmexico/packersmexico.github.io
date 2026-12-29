@@ -253,19 +253,19 @@
       "matchup": "NYG @ DET",
       "time": "HORARIO OFICIAL · CDMX",
       "kickoff_iso": "2026-12-29T01:15:00.000Z",
-      "status": "SCHEDULED",
-      "winner": null,
-      "score": null,
+      "status": "FINAL",
+      "winner": "DET",
+      "score": "DET 17–10 NYG",
       "espn_event_id": "401873155"
     }
   ],
   "results": {
-    "final": 15,
+    "final": 16,
     "total": 16,
-    "status": "LIVE",
+    "status": "FINAL",
     "in_progress": 0,
     "ties": 0,
-    "scored": 15,
+    "scored": 16,
     "pushes": 0
   },
   "weekly_standings": [],
@@ -336,6 +336,6 @@
     "original_picks_preserved": true,
     "picks_visible": false
   },
-  "last_sync": "2026-12-28T05:58:49.943028+00:00",
+  "last_sync": "2026-12-29T04:50:07.770056+00:00",
   "results_source": "ESPN_NFL_COMPLETED_EVENT_SCOREBOARD"
 }
