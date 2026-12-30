@@ -11,6 +11,7 @@ on:
       - 'quiniela-control/figma-week-*.json'
       - 'quiniela-control/notifications.json'
       - 'quiniela-control/reminders/**'
+      - '.github/workflows/quiniela-milestone-push.yml'
       - 'push-backend/api/milestone-sync.js'
       - 'push-backend/lib/capture-progress-events.js'
       - 'push-backend/api/jotform-submission.js'
@@ -34,7 +35,61 @@ jobs:
       - name: Dispatch eligible Quiniela milestones
         run: |
           curl --fail --silent --show-error --max-time 30 \
-            "https://packersmexicogithubio-push-backend.vercel.app/api/milestone-sync"
+            "https://packersmexicogithubio-push-backend.vercel.app/api/milestone-sync" | tee /tmp/pmx-milestone-receipt.json
+
+      # Raw GitHub may lag a persisted rollover. Reuse the same event planner,
+      # authenticated notify endpoint and Redis per-operator event keys.
+      # This is not a second capture controller or a social publication.
+      - name: Checkout canonical main for opening receipt recovery
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Recover only a certified opening milestone if raw state lags
+        env:
+          PMX_PUSH_SECRET: ${{ secrets.PMX_PUSH_SECRET }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import { milestoneEvents } from './push-backend/lib/milestone-events.js';
+          const read=p=>JSON.parse(fs.readFileSync('quiniela-control/'+p,'utf8'));
+          const receipt=JSON.parse(fs.readFileSync('/tmp/pmx-milestone-receipt.json','utf8'));
+          const cfg=read('capture-config.json'),data=read('data.json'),idx=read('exports/asset-index.json');
+          const w=Number(cfg.week_number);
+          if(w<9||w>18||cfg.status!=='OPEN'||Date.parse(cfg.deadline)<=Date.now()||
+             w!==Number(data.week_number)+1||data.results?.status!=='FINAL'||
+             Number(data.results.final)!==Number(data.results.total)||data.scoring?.status!=='COMPLETE') {
+            console.log('PMX_OPEN_RECOVERY_NOT_ELIGIBLE');process.exit(0);
+          }
+          const key='W'+w+'_OPEN';
+          const good=receipt.results?.filter(r=>r.eventKey===key&&['SENT','ALREADY_SENT'].includes(r.status))||[];
+          if(['IBRA','RODRIGO'].every(role=>good.some(r=>r.operator===role))){
+            console.log('PMX_OPEN_RECEIPTS_ALREADY_VERIFIED',key);process.exit(0);
+          }
+          const name='week-'+String(w).padStart(2,'0')+'.json';
+          const plan=read('season-plan/'+name),contract=read('contracts/'+name),snap=read('weeks/'+name);
+          if(plan.status!=='ACTIVATED_FORM_ENABLED'||plan.field_map_verified!==true||
+             contract.field_map_qa!=='PASS'||Number(contract.week_number)!==w||
+             String(plan.form_id)!==String(cfg.form_id)||String(contract.form_id)!==String(cfg.form_id)||
+             snap.week_number!==w||snap.capture?.status!=='OPEN'||
+             String(snap.capture.form_id)!==String(cfg.form_id)||
+             Number(idx.capture_week)!==w||!cfg.submission_integrity?.first_valid_only||
+             cfg.submission_integrity?.picks_visible!==false){
+            console.log('PMX_OPEN_RECOVERY_CANONICAL_QA_HOLD',key);process.exit(0);
+          }
+          const event=milestoneEvents({data,captureConfig:cfg,assetIndex:idx}).find(e=>e.eventKey===key);
+          if(!event)throw Error('Canonical opening event not eligible');
+          if(!process.env.PMX_PUSH_SECRET)throw Error('Operator credential unavailable');
+          const res=await fetch('https://packersmexicogithubio-push-backend.vercel.app/api/notify',{
+            method:'POST',headers:{'Authorization':'Bearer '+process.env.PMX_PUSH_SECRET,'Content-Type':'application/json'},
+            body:JSON.stringify(event),signal:AbortSignal.timeout(30000)
+          });
+          const d=await res.json();
+          const deliveries=(d.deliveries||[]).map(({operator,status,sentAt})=>({operator,status,sentAt}));
+          console.log('PMX_OPEN_RECOVERY_RECEIPT',JSON.stringify({http:res.status,eventKey:d.eventKey,deliveries}));
+          if(d.eventKey!==key||!['IBRA','RODRIGO'].every(role=>deliveries.some(x=>x.operator===role&&['SENT','ALREADY_SENT'].includes(x.status))))throw Error('Opening receipts incomplete');
+          JS
 
       - name: Checkout for operator review notice
         if: github.event_name == 'push'
