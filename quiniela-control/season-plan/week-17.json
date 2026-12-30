@@ -6,8 +6,8 @@
   "source_comparison": "ESPN_PUBLIC_SCHEDULE_MATCHUPS_WITH_NFL_OFFICIAL_BYE_AND_TEAM_COVERAGE",
   "espn_url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=17&limit=100",
   "generated_at": "2026-11-05T03:52:42.608Z",
-  "status": "STAGED_FORM_DISABLED_FLEX_HOLD",
-  "public_form_status": "DISABLED_VERIFIED",
+  "status": "STAGED_FORM_ENABLED_NATIVE_WINDOW_PENDING_CANONICAL_QA",
+  "public_form_status": "ENABLED_VERIFIED",
   "roster": [
     "EL DOC",
     "ARI",
@@ -43,7 +43,7 @@
       "away_name": "RAVENS",
       "home_name": "BENGALS",
       "kickoff_iso": "2027-01-01T01:15:00.000Z",
-      "schedule_precision": "TBD_FLEX_WINDOW",
+      "schedule_precision": "OFFICIAL_CONFIRMED",
       "fixed_pick": null
     },
     {
@@ -54,8 +54,8 @@
       "home": "NE",
       "away_name": "BRONCOS",
       "home_name": "PATRIOTS",
-      "kickoff_iso": "2027-01-03T05:00:00.000Z",
-      "schedule_precision": "TBD_FLEX_WINDOW",
+      "kickoff_iso": "2027-01-04T01:20:00.000Z",
+      "schedule_precision": "OFFICIAL_CONFIRMED",
       "fixed_pick": null
     },
     {
@@ -66,8 +66,8 @@
       "home": "LAC",
       "away_name": "CHIEFS",
       "home_name": "CHARGERS",
-      "kickoff_iso": "2027-01-03T05:00:00.000Z",
-      "schedule_precision": "TBD_FLEX_WINDOW",
+      "kickoff_iso": "2027-01-03T01:00:00.000Z",
+      "schedule_precision": "OFFICIAL_CONFIRMED",
       "fixed_pick": null
     },
     {
@@ -78,8 +78,8 @@
       "home": "TB",
       "away_name": "RAMS",
       "home_name": "BUCCANEERS",
-      "kickoff_iso": "2027-01-03T05:00:00.000Z",
-      "schedule_precision": "TBD_FLEX_WINDOW",
+      "kickoff_iso": "2027-01-03T18:00:00.000Z",
+      "schedule_precision": "OFFICIAL_CONFIRMED",
       "fixed_pick": null
     },
     {
@@ -90,8 +90,8 @@
       "home": "JAX",
       "away_name": "COMMANDERS",
       "home_name": "JAGUARS",
-      "kickoff_iso": "2027-01-03T05:00:00.000Z",
-      "schedule_precision": "TBD_FLEX_WINDOW",
+      "kickoff_iso": "2027-01-02T21:30:00.000Z",
+      "schedule_precision": "OFFICIAL_CONFIRMED",
       "fixed_pick": null
     },
     {
@@ -103,7 +103,7 @@
       "away_name": "BILLS",
       "home_name": "DOLPHINS",
       "kickoff_iso": "2027-01-03T18:00:00.000Z",
-      "schedule_precision": "TBD_FLEX_WINDOW",
+      "schedule_precision": "OFFICIAL_CONFIRMED",
       "fixed_pick": null
     },
     {
@@ -115,7 +115,7 @@
       "away_name": "COLTS",
       "home_name": "BROWNS",
       "kickoff_iso": "2027-01-03T18:00:00.000Z",
-      "schedule_precision": "TBD_FLEX_WINDOW",
+      "schedule_precision": "OFFICIAL_CONFIRMED",
       "fixed_pick": null
     },
     {
@@ -127,7 +127,7 @@
       "away_name": "VIKINGS",
       "home_name": "JETS",
       "kickoff_iso": "2027-01-03T18:00:00.000Z",
-      "schedule_precision": "TBD_FLEX_WINDOW",
+      "schedule_precision": "OFFICIAL_CONFIRMED",
       "fixed_pick": null
     },
     {
@@ -139,7 +139,7 @@
       "away_name": "SAINTS",
       "home_name": "FALCONS",
       "kickoff_iso": "2027-01-03T18:00:00.000Z",
-      "schedule_precision": "TBD_FLEX_WINDOW",
+      "schedule_precision": "OFFICIAL_CONFIRMED",
       "fixed_pick": null
     },
     {
@@ -151,7 +151,7 @@
       "away_name": "GIANTS",
       "home_name": "COWBOYS",
       "kickoff_iso": "2027-01-03T18:00:00.000Z",
-      "schedule_precision": "TBD_FLEX_WINDOW",
+      "schedule_precision": "OFFICIAL_CONFIRMED",
       "fixed_pick": null
     },
     {
@@ -163,7 +163,7 @@
       "away_name": "STEELERS",
       "home_name": "TITANS",
       "kickoff_iso": "2027-01-03T18:00:00.000Z",
-      "schedule_precision": "TBD_FLEX_WINDOW",
+      "schedule_precision": "OFFICIAL_CONFIRMED",
       "fixed_pick": null
     },
     {
@@ -175,7 +175,7 @@
       "away_name": "SEAHAWKS",
       "home_name": "PANTHERS",
       "kickoff_iso": "2027-01-03T18:00:00.000Z",
-      "schedule_precision": "TBD_FLEX_WINDOW",
+      "schedule_precision": "OFFICIAL_CONFIRMED",
       "fixed_pick": null
     },
     {
@@ -187,7 +187,7 @@
       "away_name": "RAIDERS",
       "home_name": "CARDINALS",
       "kickoff_iso": "2027-01-03T21:05:00.000Z",
-      "schedule_precision": "TBD_FLEX_WINDOW",
+      "schedule_precision": "OFFICIAL_CONFIRMED",
       "fixed_pick": null
     },
     {
@@ -199,7 +199,7 @@
       "away_name": "LIONS",
       "home_name": "BEARS",
       "kickoff_iso": "2027-01-03T21:25:00.000Z",
-      "schedule_precision": "TBD_FLEX_WINDOW",
+      "schedule_precision": "OFFICIAL_CONFIRMED",
       "fixed_pick": null
     },
     {
@@ -210,8 +210,8 @@
       "home": "SF",
       "away_name": "EAGLES",
       "home_name": "49ERS",
-      "kickoff_iso": "2027-01-04T01:20:00.000Z",
-      "schedule_precision": "TBD_FLEX_WINDOW",
+      "kickoff_iso": "2027-01-03T21:25:00.000Z",
+      "schedule_precision": "OFFICIAL_CONFIRMED",
       "fixed_pick": null
     },
     {
@@ -223,7 +223,7 @@
       "away_name": "TEXANS",
       "home_name": "PACKERS",
       "kickoff_iso": "2027-01-05T01:15:00.000Z",
-      "schedule_precision": "TBD_FLEX_WINDOW",
+      "schedule_precision": "OFFICIAL_CONFIRMED",
       "fixed_pick": "GB"
     }
   ],
@@ -231,12 +231,40 @@
   "form_url": "https://form.jotform.com/263083745952061",
   "field_map_verified": true,
   "form_metadata": {
-    "status": "DISABLED",
+    "status": "ENABLED",
     "submission_count": 0,
     "provider": "Jotform connected provider direct form creation and readback",
-    "pending": "Authenticated backend question-map QA",
+    "pending": "Canonical native-window QA and authenticated private submission poll",
     "prepared_at": "2026-11-05",
     "game_count": 16,
     "field_map_readback": "2026-11-05T13:47:41.935Z"
+  },
+  "form_status": "ENABLED",
+  "flex_schedule_verified": true,
+  "flex_schedule_evidence": "NFL final Week 17 schedule published 2026-12-22: https://media.nfl.com/news-and-releases/nfl-finalizes-week-17-schedule--broncos-patriots-to-sunday-night ; all 16 matchups and kickoff times corroborated with current sports schedule on 2026-12-29. Original game IDs and ESPN event IDs preserved.",
+  "flex_schedule_verified_on": "2026-12-29",
+  "provider_schedule": {
+    "approved": true,
+    "method": "JOTFORM_NATIVE_SINGLE_WINDOW",
+    "form_id": "263083745952061",
+    "start_at_utc": "2026-12-29T06:00:00.000Z",
+    "end_at_utc": "2026-12-31T22:00:00.000Z",
+    "timezone": "America/Mexico_City",
+    "original_form_preserved": true,
+    "provider_oauth_evidence": "Jotform OAuth edit_form set one native availability window; fetch completed, ENABLED, 0 submissions, confirmed closure 2026-12-31 16:00 CDMX, G01–G15 options and fixed G16 updated; 2026-12-29.",
+    "trust_boundary": "Provider acceptance is separate from canonical FIRST_VALID/Redis; no raw picks published",
+    "auto_publish_social": false
+  },
+  "provider_label_recovery": {
+    "status": "JOTFORM_LABELS_READBACK_PASS_AUTHENTICATED_FIELD_MAP_QA_PENDING",
+    "date": "2026-12-29",
+    "operator": "00 · Dirección · connected Jotform",
+    "form_id": "263083745952061",
+    "provider_status": "ENABLED",
+    "provider_submission_count": 0,
+    "existing_game_field_count": 16,
+    "labels_source": "EXISTING_GAME_ID_TO_STAGED_NFL_MATCHUP_EXACT",
+    "field_ids_verified": false,
+    "note": "Connector confirmed labels and updated option values; native public form controls and authenticated private polling must pass original controller gate."
   }
 }
