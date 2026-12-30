@@ -1,0 +1,338 @@
+{
+  "pmx_id": "PMX-QUINIELA-2026-SEASON-PREBUILD-001",
+  "season": "2026",
+  "week": "WEEK 17",
+  "week_number": 17,
+  "snapshot_status": "OPEN_CAPTURE_NO_GAMES_STARTED",
+  "schedule_source": "https://www.nfl.com/schedules/2026/by-week/week-17",
+  "capture": {
+    "season": "2026",
+    "week": "WEEK 17",
+    "week_number": 17,
+    "form_id": "263083745952061",
+    "form_url": "https://form.jotform.com/263083745952061",
+    "status": "OPEN",
+    "window": "OPEN",
+    "deadline": "2026-12-31T22:00:00.000Z",
+    "deadline_label": "CIERRE AUTOMÁTICO · 2026-12-31T22:00:00.000Z",
+    "stable_url": "https://packersmexico.github.io/quiniela-control/captura/",
+    "form_status": "OPEN_UNTIL_NATIVE_END",
+    "complete": 0,
+    "total": 9,
+    "expected_picks": 144,
+    "received_picks": 0,
+    "missing_picks": 144,
+    "missing_participants": [
+      "EL DOC",
+      "ARI",
+      "LALO",
+      "ALEX",
+      "LUIS C.",
+      "DR PALMA",
+      "JENNI",
+      "RODRI",
+      "IBRACHO"
+    ],
+    "duplicate_policy": "FIRST_VALID_SUBMISSION_LOCKED_PER_PARTICIPANT",
+    "default_green_bay_policy": "GB_FIXED_NON_EDITABLE",
+    "default_green_bay_game_id": "G16",
+    "default_green_bay_pick": "GB",
+    "submission_integrity": {
+      "status": "AWAITING_FIRST_VALID",
+      "received_names": [],
+      "private_picks_count": 0,
+      "first_valid_only": true,
+      "picks_visible": false,
+      "locked_picks_immutable": true,
+      "evidence_form_id": "263083745952061"
+    },
+    "locked_submissions": {},
+    "duplicate_count": 0,
+    "unique_participants": 0,
+    "invitado": "OFF",
+    "source_schedule": "https://www.nfl.com/schedules/2026/by-week/week-17",
+    "webhook_status": "POLLING_RECONCILIATION_10MIN",
+    "open_basis": "AUTO_FINAL_AND_JOTFORM_NATIVE_WINDOW_QA",
+    "opened_at": "2026-12-30T00:38:45.096Z",
+    "last_sync": "2026-12-30T00:38:45.096Z",
+    "closure_basis": null,
+    "closed_at": null
+  },
+  "participants": [
+    {
+      "name": "EL DOC",
+      "status": "PENDING_FIRST_VALID"
+    },
+    {
+      "name": "ARI",
+      "status": "PENDING_FIRST_VALID"
+    },
+    {
+      "name": "LALO",
+      "status": "PENDING_FIRST_VALID"
+    },
+    {
+      "name": "ALEX",
+      "status": "PENDING_FIRST_VALID"
+    },
+    {
+      "name": "LUIS C.",
+      "status": "PENDING_FIRST_VALID"
+    },
+    {
+      "name": "DR PALMA",
+      "status": "PENDING_FIRST_VALID"
+    },
+    {
+      "name": "JENNI",
+      "status": "PENDING_FIRST_VALID"
+    },
+    {
+      "name": "RODRI",
+      "status": "PENDING_FIRST_VALID"
+    },
+    {
+      "name": "IBRACHO",
+      "status": "PENDING_FIRST_VALID"
+    }
+  ],
+  "games": [
+    {
+      "id": "G01",
+      "matchup": "BAL @ CIN",
+      "time": "HORARIO OFICIAL · CDMX",
+      "kickoff_iso": "2027-01-01T01:15:00.000Z",
+      "status": "SCHEDULED",
+      "winner": null,
+      "score": null,
+      "espn_event_id": "401873156"
+    },
+    {
+      "id": "G02",
+      "matchup": "DEN @ NE",
+      "time": "HORARIO OFICIAL · CDMX",
+      "kickoff_iso": "2027-01-04T01:20:00.000Z",
+      "status": "SCHEDULED",
+      "winner": null,
+      "score": null,
+      "espn_event_id": "401873157"
+    },
+    {
+      "id": "G03",
+      "matchup": "KC @ LAC",
+      "time": "HORARIO OFICIAL · CDMX",
+      "kickoff_iso": "2027-01-03T01:00:00.000Z",
+      "status": "SCHEDULED",
+      "winner": null,
+      "score": null,
+      "espn_event_id": "401873158"
+    },
+    {
+      "id": "G04",
+      "matchup": "LAR @ TB",
+      "time": "HORARIO OFICIAL · CDMX",
+      "kickoff_iso": "2027-01-03T18:00:00.000Z",
+      "status": "SCHEDULED",
+      "winner": null,
+      "score": null,
+      "espn_event_id": "401873159"
+    },
+    {
+      "id": "G05",
+      "matchup": "WAS @ JAX",
+      "time": "HORARIO OFICIAL · CDMX",
+      "kickoff_iso": "2027-01-02T21:30:00.000Z",
+      "status": "SCHEDULED",
+      "winner": null,
+      "score": null,
+      "espn_event_id": "401873160"
+    },
+    {
+      "id": "G06",
+      "matchup": "BUF @ MIA",
+      "time": "HORARIO OFICIAL · CDMX",
+      "kickoff_iso": "2027-01-03T18:00:00.000Z",
+      "status": "SCHEDULED",
+      "winner": null,
+      "score": null,
+      "espn_event_id": "401873161"
+    },
+    {
+      "id": "G07",
+      "matchup": "IND @ CLE",
+      "time": "HORARIO OFICIAL · CDMX",
+      "kickoff_iso": "2027-01-03T18:00:00.000Z",
+      "status": "SCHEDULED",
+      "winner": null,
+      "score": null,
+      "espn_event_id": "401873162"
+    },
+    {
+      "id": "G08",
+      "matchup": "MIN @ NYJ",
+      "time": "HORARIO OFICIAL · CDMX",
+      "kickoff_iso": "2027-01-03T18:00:00.000Z",
+      "status": "SCHEDULED",
+      "winner": null,
+      "score": null,
+      "espn_event_id": "401873163"
+    },
+    {
+      "id": "G09",
+      "matchup": "NO @ ATL",
+      "time": "HORARIO OFICIAL · CDMX",
+      "kickoff_iso": "2027-01-03T18:00:00.000Z",
+      "status": "SCHEDULED",
+      "winner": null,
+      "score": null,
+      "espn_event_id": "401873164"
+    },
+    {
+      "id": "G10",
+      "matchup": "NYG @ DAL",
+      "time": "HORARIO OFICIAL · CDMX",
+      "kickoff_iso": "2027-01-03T18:00:00.000Z",
+      "status": "SCHEDULED",
+      "winner": null,
+      "score": null,
+      "espn_event_id": "401873165"
+    },
+    {
+      "id": "G11",
+      "matchup": "PIT @ TEN",
+      "time": "HORARIO OFICIAL · CDMX",
+      "kickoff_iso": "2027-01-03T18:00:00.000Z",
+      "status": "SCHEDULED",
+      "winner": null,
+      "score": null,
+      "espn_event_id": "401873166"
+    },
+    {
+      "id": "G12",
+      "matchup": "SEA @ CAR",
+      "time": "HORARIO OFICIAL · CDMX",
+      "kickoff_iso": "2027-01-03T18:00:00.000Z",
+      "status": "SCHEDULED",
+      "winner": null,
+      "score": null,
+      "espn_event_id": "401873167"
+    },
+    {
+      "id": "G13",
+      "matchup": "LV @ AZ",
+      "time": "HORARIO OFICIAL · CDMX",
+      "kickoff_iso": "2027-01-03T21:05:00.000Z",
+      "status": "SCHEDULED",
+      "winner": null,
+      "score": null,
+      "espn_event_id": "401873168"
+    },
+    {
+      "id": "G14",
+      "matchup": "DET @ CHI",
+      "time": "HORARIO OFICIAL · CDMX",
+      "kickoff_iso": "2027-01-03T21:25:00.000Z",
+      "status": "SCHEDULED",
+      "winner": null,
+      "score": null,
+      "espn_event_id": "401873169"
+    },
+    {
+      "id": "G15",
+      "matchup": "PHI @ SF",
+      "time": "HORARIO OFICIAL · CDMX",
+      "kickoff_iso": "2027-01-03T21:25:00.000Z",
+      "status": "SCHEDULED",
+      "winner": null,
+      "score": null,
+      "espn_event_id": "401873170"
+    },
+    {
+      "id": "G16",
+      "matchup": "HOU @ GB",
+      "time": "HORARIO OFICIAL · CDMX",
+      "kickoff_iso": "2027-01-05T01:15:00.000Z",
+      "status": "SCHEDULED",
+      "winner": null,
+      "score": null,
+      "espn_event_id": "401873171"
+    }
+  ],
+  "results": {
+    "final": 0,
+    "total": 16,
+    "status": "SCHEDULED",
+    "in_progress": 0,
+    "ties": 0,
+    "scored": 0,
+    "pushes": 0
+  },
+  "weekly_standings": [],
+  "season_standings": [],
+  "season_base_before_week": [
+    {
+      "name": "RODRI",
+      "correct": 162,
+      "wrong": 76,
+      "status": "VALID"
+    },
+    {
+      "name": "ALEX",
+      "correct": 155,
+      "wrong": 83,
+      "status": "VALID"
+    },
+    {
+      "name": "EL DOC",
+      "correct": 154,
+      "wrong": 84,
+      "status": "VALID"
+    },
+    {
+      "name": "IBRACHO",
+      "correct": 154,
+      "wrong": 84,
+      "status": "VALID"
+    },
+    {
+      "name": "DR PALMA",
+      "correct": 149,
+      "wrong": 89,
+      "status": "VALID"
+    },
+    {
+      "name": "LUIS C.",
+      "correct": 146,
+      "wrong": 92,
+      "status": "VALID"
+    },
+    {
+      "name": "JENNI",
+      "correct": 141,
+      "wrong": 97,
+      "status": "VALID"
+    },
+    {
+      "name": "ARI",
+      "correct": 138,
+      "wrong": 100,
+      "status": "VALID"
+    },
+    {
+      "name": "LALO",
+      "correct": 118,
+      "wrong": 120,
+      "status": "VALID"
+    }
+  ],
+  "production": {
+    "package_status": "W17 CAPTURE OPEN · WAITING FIRST_VALID",
+    "auto_publish": false
+  },
+  "bye_teams": [],
+  "scoring": {
+    "status": "NOT_STARTED",
+    "original_picks_preserved": true,
+    "picks_visible": false
+  }
+}

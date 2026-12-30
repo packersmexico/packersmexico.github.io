@@ -6,7 +6,7 @@
   "source_comparison": "ESPN_PUBLIC_SCHEDULE_MATCHUPS_WITH_NFL_OFFICIAL_BYE_AND_TEAM_COVERAGE",
   "espn_url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=17&limit=100",
   "generated_at": "2026-11-05T03:52:42.608Z",
-  "status": "STAGED_FORM_ENABLED_NATIVE_WINDOW_PENDING_CANONICAL_QA",
+  "status": "ACTIVATED_FORM_ENABLED",
   "public_form_status": "ENABLED_VERIFIED",
   "roster": [
     "EL DOC",
@@ -266,5 +266,6 @@
     "labels_source": "EXISTING_GAME_ID_TO_STAGED_NFL_MATCHUP_EXACT",
     "field_ids_verified": false,
     "note": "Connector confirmed labels and updated option values; native public form controls and authenticated private polling must pass original controller gate."
-  }
+  },
+  "opened_at": "2026-12-30T00:38:45.098Z"
 }
