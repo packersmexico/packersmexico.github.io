@@ -184,6 +184,14 @@ async function main(){
         body:(d.week===14?'1923 CLASSIC · ':'')+'Formulario listo. Cierre '+close.date+' a las '+clock+' CDMX. Envía tus picks.',
         url:CAPTURE,tag:'pmx-quiniela-w'+d.week+'-open'};
       if(await notify(payload,secret))accepted++;else partial++;
+      // Explicit operator-authorized W17 opening reminder, one delivery per operator.
+      if(d.week===17&&String(config.form_id)==='263083745952061'&&mexicoParts(now).date==='2026-12-30'&&now<deadline){
+        const reminder={kind:'OPEN_REMINDER',week:17,eventKey:'W17_OPEN_REMINDER_20261230',
+          title:'PACKERS MÉXICO · QUINIELA W17 ABIERTA',
+          body:'¡Ya está abierta la quiniela! Comparte el formulario con el grupo. Cierre jueves 31 de diciembre a las 16:00 CDMX.',
+          url:CAPTURE,tag:'pmx-w17-open-reminder-20261230'};
+        if(await notify(reminder,secret))accepted++;else partial++;
+      }
       // Direction-authorized recovery notice, distinct from the original OPEN.
       // Single event key per recipient; retries cannot duplicate the notice.
       if(d.week===15&&String(config.form_id)==='263083991840060'&&
