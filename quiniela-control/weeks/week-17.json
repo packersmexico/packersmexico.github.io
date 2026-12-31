@@ -17,17 +17,15 @@
     "deadline_label": "CIERRE AUTOMÁTICO · 2026-12-31T22:00:00.000Z",
     "stable_url": "https://packersmexico.github.io/quiniela-control/captura/",
     "form_status": "OPEN_UNTIL_NATIVE_END",
-    "complete": 3,
+    "complete": 5,
     "total": 9,
     "expected_picks": 144,
-    "received_picks": 48,
-    "missing_picks": 96,
+    "received_picks": 80,
+    "missing_picks": 64,
     "missing_participants": [
-      "EL DOC",
       "ARI",
       "LALO",
       "ALEX",
-      "JENNI",
       "RODRI"
     ],
     "duplicate_policy": "FIRST_VALID_SUBMISSION_LOCKED_PER_PARTICIPANT",
@@ -37,11 +35,13 @@
     "submission_integrity": {
       "status": "PARTIAL_VERIFIED",
       "received_names": [
+        "EL DOC",
         "LUIS C.",
         "DR PALMA",
+        "JENNI",
         "IBRACHO"
       ],
-      "private_picks_count": 48,
+      "private_picks_count": 80,
       "first_valid_only": true,
       "picks_visible": false,
       "locked_picks_immutable": true,
@@ -49,20 +49,20 @@
     },
     "locked_submissions": {},
     "duplicate_count": 0,
-    "unique_participants": 3,
+    "unique_participants": 5,
     "invitado": "OFF",
     "source_schedule": "https://www.nfl.com/schedules/2026/by-week/week-17",
     "webhook_status": "POLLING_RECONCILIATION_10MIN",
     "open_basis": "AUTO_FINAL_AND_JOTFORM_NATIVE_WINDOW_QA",
     "opened_at": "2026-12-30T00:38:45.096Z",
-    "last_sync": "2026-12-30T21:14:40.384Z",
+    "last_sync": "2026-12-31T08:39:46.178Z",
     "closure_basis": null,
     "closed_at": null
   },
   "participants": [
     {
       "name": "EL DOC",
-      "status": "PENDING_FIRST_VALID"
+      "status": "COMPLETE_VERIFIED"
     },
     {
       "name": "ARI",
@@ -86,7 +86,7 @@
     },
     {
       "name": "JENNI",
-      "status": "PENDING_FIRST_VALID"
+      "status": "COMPLETE_VERIFIED"
     },
     {
       "name": "RODRI",
