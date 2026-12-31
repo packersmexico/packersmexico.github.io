@@ -622,9 +622,9 @@
     "17": {
       "week": 17,
       "capture": {
-        "complete": 5,
+        "complete": 6,
         "total": 9,
-        "window": "OPEN"
+        "window": "CLOSED"
       },
       "results": {
         "final": 0,
